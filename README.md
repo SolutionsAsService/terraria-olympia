@@ -1,7 +1,7 @@
-# terraria-olmypia
+# terraria-olympia
 
 Ancient Greece for **Terraria** (tModLoader 1.4.4): the **Temple of Olympus** on the surface, the **Labyrinth of the Minotaur** underground, five bosses (the Minotaur, Medusa, Zeus, Cerberus, the Hydra),
-a Greek bestiary, relics, potions and marble. The Terraria sibling of [minecraft-olympia](https://github.com/SolutionsAsService/minecraft-olympia) and of
+a Greek bestiary, relics, potions, marble and the **Hoplite armour set**. The Terraria sibling of [minecraft-olympia](https://github.com/SolutionsAsService/minecraft-olympia) and of
 [terraria-khemet](https://github.com/SolutionsAsService/terraria-khemet), built on the SHADW stack's `terraria-tmodloader` adapter ([shadw-modding](https://github.com/SolutionsAsService/shadw-modding)).
 
 | The Temple of Olympus | The Labyrinth of the Minotaur |
@@ -19,9 +19,18 @@ These are the blueprints the world generator places, drawn by the same code (not
 | **Bosses** | **The Minotaur** (pre-Hardmode, ground boss: walks and jumps after you, charges, leaps and slams out debris, calls snakes), **Medusa** (Hardmode, hovers: dashes, spits venom volleys, calls snakes), **Zeus** (post-Plantera, hovers: dashes, fans of lightning, rains lightning in waves, calls birds), **Cerberus** (pre-Hardmode, ground boss: a three-headed hound that charges four times, slams out debris and calls hoplites) and **the Hydra** (Hardmode, hovers: three weaving necks, venom volleys and venom rain, calls snakes). Each enrages below half life; each has a summon item, treasure bag, drops, a boss-bar icon and a "downed" flag. |
 | **Enemies** | Hoplite, Satyr, Cyclops, Stymphalian Bird, Gorgon Snake, spawning on the surface, in forests, underground and (most thickly) inside the two structures. |
 | **Items** | Bronze Xiphos, Labrys, Bow of Artemis, Trident of Poseidon, Thunderbolt of Zeus; Aegis, Winged Sandals, Laurel Wreath, Gorgon's Eye, Cloak of Olympus; Ambrosia, Nectar of the Gods, Wine of Dionysus (each gives a buff); the five summons (Horn of the Labyrinth, Mirror of Perseus, Offering to Zeus, Honey Cake of Cerberus, Lernaean Lure); Hellfang Blade, Chains of Hades, Lernaean Bow, Hydra Heart, Cerberus Fang, Hydra Scale; Bronze Bar, Gorgon Scale, Lightning Fragment, Ambrosia Flower. |
+| **Armour** | The **Hoplite set**: Corinthian helm, muscle cuirass and greaves (4, 5 and 4 defense), crafted from Bronze Bars; set bonus +4 defense and +8% damage. Equip sheets follow Terraria's own layout, measured from the installed game; not yet seen on a player in the game client. |
 | **Blocks** | Olympian Marble, Black Marble, Meander Brick, Bronze Plate, all craftable. |
 
 Previews: [grade sheet](preview/grade-sheet.png), [silhouettes](preview/silhouettes.png), [actual size](preview/actual-size.png), [items](preview/items.png), [tiles and projectiles](preview/tiles-and-projectiles.png), [enemies](preview/enemies.png), [bosses](preview/bosses.png), [buffs](preview/buffs.png).
+
+## The site
+
+`site/` is a small static site (home, bosses, world, gear, play) built from this repo's own data by `python3 tools/build_site.py`; `python3 tools/check_site.py` checks links, deploy config and every printed figure against the content. It deploys as plain static files on Shadw (`https://terraria-olympia.shadw.app/`) or Vercel: root `vercel.json` (`outputDirectory: site`), a second `site/vercel.json`, and a root `index.html` redirect. Design record: `DESIGN-LOG.md`.
+
+## Testing against the real game
+
+`python3 tools/boot-test.sh` style checks are generalised in the gdada repo's `tools/tmod-test/tmod_test.py` (packages with the installed tModLoader, boots a dedicated server on a new world, requires the `PLACED` log lines). `tools/boot-test.sh` is the shell version kept here for CI.
 
 ## How it is made
 
@@ -39,9 +48,12 @@ python3 tools/shadwtmod/tmod.py . gen | lint | check | preview
 
 ## Status, stated plainly
 
-* **Not yet built against, or loaded in, a real tModLoader** (this machine has no route to it; steamcmd could not reach Steam). The C# compiles only against a stub of the API, which cannot prove the real API accepts it.
-  `.github/workflows/build.yml` has an experimental real-build job. Expect a few API fixes on the first real build.
-* Nothing has been played: boss balance, attack patterns, spawn rates and the structures' feel are untested. The maze is a perfect maze and the temple is flood-filled from its entrance in `lint`, so every room is reachable on paper.
-* Sprites are generated pixel art, redrawn on 2026-11-24 with a lit-primitive toolkit (the owner graded the first pass C-; the redraw awaits a grade: see `preview/grade-sheet.png`, numbered G1.. , plus `preview/silhouettes.png` and `preview/actual-size.png`). No armour, trophies, music, custom walls or worm bosses yet. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
+* **Built and booted on a real tModLoader (2026-12-03).** `tools/boot-test.sh` packages the mod with tModLoader 2026.10.3.1, starts a dedicated server on a new small world and fails unless the mod loads, the server reaches Listening and both structures log a `PLACED` line with chests placed.
+  Two bugs only the real tModLoader could show were found and fixed that way: empty tooltips written as `` made the localization file unparseable (the mod was disabled on load), and every structure chest was rejected because `PlaceChest` wants the bottom-left tile.
+  CI runs the boot test in the `real-build` job.
+* **Not yet played.** Boss balance, attack patterns, spawn rates and how the structures feel are untested; no one has fought a boss here. The maze is a perfect maze and the temple is flood-filled from its entrance in `lint`, so every room is reachable on paper.
+* **Sprites** are generated pixel art. The 2026-11-24 redraw was graded C+ by the owner; a gdada Polish pass on 2026-12-03 rebuilt the five bosses (shaped torsos, jointed arms ending in hands, faces, props, back-light) and back-lit the five enemies. Items, tiles, projectiles and buffs are still the earlier pass, and the owner has not graded the new bosses: see `GDADA-LOG.md`, `preview/bosses.png`, `preview/grade-sheet.png`.
+* **Armour** is built, packaged and loads on a server; whether it renders correctly on the player in the game client is **not yet checked**.
+* **Not built yet:** trophies, music, custom walls, worm bosses. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
 
 See [DESIGN.md](DESIGN.md).

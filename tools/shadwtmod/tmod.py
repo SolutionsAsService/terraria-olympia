@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from tlib import art, cs, guild, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
+from tlib import art, cs, guild, psprite as ps, pyramid, sprites2 as s2, sprites3 as s3, armor3, structs  # noqa: E402
 
 KNOWN = {  # vanilla names the generator relies on and is confident exist; anything else is reported as unverified
     "ItemID": {"BottledWater", "StoneBlock", "Obsidian", "Leather", "Feather", "Cobweb", "Gel", "Lens", "GoldBar", "IronBar", "Silk", "Cactus", "SandBlock", "Sandstone", "Bone", "LifeCrystal", "HealingPotion", "GreaterHealingPotion", "LesserHealingPotion", "SoulofFlight", "SoulofNight", "SoulofLight",
@@ -208,7 +208,7 @@ def lint(m):
 
     for it in m.all_items():
         w = f"item {it['id']}"
-        if it["kind"] not in ("sword", "staff", "bow", "potion", "accessory", "material", "tile", "summon", "bag", "journal", "map", "artifact"):
+        if it["kind"] not in ("sword", "staff", "bow", "potion", "accessory", "material", "tile", "summon", "bag", "journal", "map", "artifact", "armor"):
             errors.append(f"{w}: unknown kind {it['kind']}")
         if it["kind"] == "staff" and it.get("shoot") not in projs:
             errors.append(f"{w}: shoots '{it.get('shoot')}', which is not a projectile")
@@ -293,12 +293,18 @@ def item_sprite(it):
         "shield": lambda: s2.a_shield(p, a), "sandals": lambda: s2.a_sandals(p, a), "laurel": lambda: s2.a_laurel(p), "bar": lambda: s2.mat_bar(p), "potion": lambda: s2.potion(p, it.get("shape", "flask")),
         "horn": lambda: s2.s_horn(p), "mirror": lambda: s2.s_mirror(p, a), "flower": lambda: s2.mat_flower(p), "scale": lambda: s2.mat_scale(p), "bow": lambda: s2.w_bow(p),
         "scroll": lambda: s2.item_scroll(p), "book": lambda: s2.item_book(p, a), "idol": lambda: s2.item_idol(p), "crown": lambda: s2.item_crown(p), "tablet": lambda: s2.item_tablet(p),
+        "armor_helm": armor3.icon_helm, "armor_cuirass": armor3.icon_cuirass, "armor_greaves": armor3.icon_greaves,
         "lens": lambda: s2.item_lens(p), "medal": lambda: s2.item_medal(p, a), "compass": lambda: s2.item_compass(p),
         "eye": lambda: s2.a_eye(p, a), "cloak": lambda: s2.a_cloak(p), "disc": lambda: s2.a_disc(p), "scales": lambda: s2.s_scales(p, a), "relic": lambda: s2.s_relic(p, a), "offering": lambda: s2.s_offering(p, a),
     }
     if sp not in table:
         raise SpecError(f"item {it.get('id')}: unknown sprite {sp}")
     return table[sp]()
+
+
+def equip_sheet(it):
+    """The sheet tModLoader lays over the player for an armour piece (see tlib/armor_layout.py)."""
+    return {"head": armor3.head_sheet, "body": armor3.body_sheet, "legs": armor3.legs_sheet}[it["slot"]]()
 
 
 def tile_canvas(t):
@@ -312,9 +318,9 @@ def tile_canvas(t):
     return table[pat]()
 
 
-ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3), "scarab": (s2.enemy_scarab, 4), "fox": (s2.critter_fox, 7), "moonfox": (s2.critter_moonfox, 7), "deer": (s2.critter_deer, 7), "hedgehog": (s2.critter_hedgehog, 7), "frog": (s2.critter_frog, 7), "hoplite": (s2.enemy_hoplite, 3), "satyr": (s2.enemy_satyr, 3),
-                "cyclops": (s2.enemy_cyclops, 3), "bird": (s2.enemy_bird, 4), "snake": (s2.enemy_snake, 3)}
-BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s2.boss_minotaur, "medusa": s2.boss_medusa, "zeus": s2.boss_zeus, "cerberus": s2.boss_cerberus, "hydra": s2.boss_hydra}
+ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3), "scarab": (s2.enemy_scarab, 4), "fox": (s2.critter_fox, 7), "moonfox": (s2.critter_moonfox, 7), "deer": (s2.critter_deer, 7), "hedgehog": (s2.critter_hedgehog, 7), "frog": (s2.critter_frog, 7), "hoplite": (s3.lit(s2.enemy_hoplite, skin="#d09a68"), 3), "satyr": (s3.lit(s2.enemy_satyr, skin="#b87850"), 3),
+                "cyclops": (s3.lit(s2.enemy_cyclops, skin="#8a9aa0"), 3), "bird": (s3.lit(s2.enemy_bird), 4), "snake": (s3.lit(s2.enemy_snake, (130, 255, 170)), 3)}
+BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s3.boss_minotaur, "medusa": s3.boss_medusa, "zeus": s3.boss_zeus, "cerberus": s3.boss_cerberus, "hydra": s3.boss_hydra}
 
 
 def npc_sheet(n):
@@ -413,6 +419,8 @@ def gen(m):
             tile_canvas(tile).save(out / f"Items/{it['id']}.png")
         else:
             item_sprite(it).save(out / f"Items/{it['id']}.png")
+        if it["kind"] == "armor":
+            equip_sheet(it).save(out / f"Items/{it['id']}_{ {'head': 'Head', 'body': 'Body', 'legs': 'Legs'}[it['slot']] }.png")
     for t in m.tiles:
         ps.tile_sheet(tile_canvas(t)).save(out / f"Tiles/{t['id']}Tile.png")
     for p in m.projs:
@@ -476,6 +484,9 @@ def preview(m):
     board(bcells, 2, (70, 90, 140, 255), pv / "bosses.png", wrap=1100)
     if m.buffs:
         board([buff_sprite(b) for b in m.buffs], 4, (40, 36, 48, 255), pv / "buffs.png", wrap=1100)
+    arm = [it for it in m.all_items() if it["kind"] == "armor"]
+    if arm:                                                                                  # the armour: inventory icons, then each equip sheet's first frames (head and legs 20 frames, body the full 360 by 224 sheet)
+        armor3.preview(arm, equip_sheet, pv / "armor.png")
     # the three checks of the Art run: silhouette only, actual size (1x), and a labelled grading sheet (G1, G2, ...) the owner can grade by number
     first = []
     for n in m.enemies() + m.bosses():

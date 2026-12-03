@@ -141,15 +141,18 @@ namespace Olympia.Systems
                     }
                 }
             }
+            int chestsPlaced = 0;
             for (int i = 0; i < ChestCells.Length; i++)
             {
                 int cx = bestX + ChestCells[i][0];
-                int cy = top + ChestCells[i][1];
+                int cy = top + ChestCells[i][1] + 1;
+                // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so it was rejecting every chest (found by the PLACED log: chests=0/N).
                 int index = WorldGen.PlaceChest(cx, cy, (ushort)TileID.Containers, false, 1);
                 if (index < 0)
                 {
                     continue;
                 }
+                chestsPlaced++;
                 Chest chest = Main.chest[index];
                 int slot = 0;
                 switch (ChestRoles[i])
@@ -180,6 +183,7 @@ namespace Olympia.Systems
                 WorldGen.PlaceTile(sx + 1, y, TileID.Rope, true, true);
             }
             Systems.OlympiaWorld.LabyrinthOfTheMinotaurArea = new Rectangle(bestX, top, W, H);
+            ModContent.GetInstance<OlympiaMod>().Logger.Info("PLACED LabyrinthOfTheMinotaur x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);
         }
     }
 }

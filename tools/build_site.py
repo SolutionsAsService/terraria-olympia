@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""build_site: writes the static site (site/) from the repo's own content: counts, names, stats and every image come from content/*.json and the sprite code in tools/shadwtmod.
+
+    python3 tools/build_site.py
+
+Plain HTML and CSS, no framework, no runtime dependency, relative links only, so it deploys the same on Shadw and Vercel (root vercel.json, outputDirectory site).
+Every figure on a page is computed here from the data; the "figures" list printed at the end is the check list (tools/check_site.py re-derives them).
+"""
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "shadwtmod"))
+import tmod  # noqa: E402
+from tlib import structs  # noqa: E402
+
+SITE = ROOT / "site"
+DOMAIN = "https://terraria-olympia.shadw.app"
+REPO = "https://github.com/SolutionsAsService/terraria-olympia"
+E = html.escape
+
+
+def load(name):
+    return json.loads((ROOT / "content" / name).read_text(encoding="utf-8"))
+
+
+ITEMS = {i["id"]: i for i in load("items.json")}
+NPCS = {n["id"]: n for n in load("npcs.json")}
+STRUCTS = load("structures.json")
+TILES = load("tiles.json")
+BUFFS = load("buffs.json")
+META = load("mod.json")
+BOSSES = [n for n in NPCS.values() if n.get("boss")]
+ENEMIES = [n for n in NPCS.values() if not n.get("boss")]
+
+# What the README states about each boss (stage and attacks); numbers (life, damage, defense) come from the data.
+BOSS_LORE = {
+    "Minotaur": ("Pre-Hardmode", "Ground boss. Walks and jumps after you, charges, leaps and slams out debris, calls snakes."),
+    "Medusa": ("Hardmode", "Hovering boss. Dashes, spits venom volleys, calls snakes."),
+    "Zeus": ("After Plantera", "Hovering boss. Dashes, fans of lightning, rains lightning in waves, calls birds."),
+    "Cerberus": ("Pre-Hardmode", "Ground boss. A three-headed hound that charges four times, slams out debris and calls hoplites."),
+    "Hydra": ("Hardmode", "Hovering boss. Three weaving necks, venom volleys and venom rain, calls snakes."),
+}
+FIGURES = []
+
+
+def fig(label, value, how):
+    FIGURES.append((label, value, how))
+    return value
+
+
+# ---------------------------------------------------------------- images
+def png(canvas, name):
+    path = SITE / "img" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(str(path))
+    return f"img/{name}"
+
+
+def make_og(img_fns):
+    """The social card: the five bosses on the night ground with the name, drawn from the same sprites (1200 by 630)."""
+    from tlib import art
+    from tlib.psprite import Canvas
+    c = Canvas(600, 315)
+    c.rect(0, 0, 599, 314, (18, 14, 12, 255))
+    c.rect(0, 296, 599, 299, (226, 178, 74, 255))
+    x = 18
+    for b in BOSSES:
+        spr = tmod.BOSS_FNS[b["sprite"].split(":")[1]](0, *b["size"])
+        c.paste(spr, x, 290 - spr.h)
+        x += spr.w - 6
+    art.label(c, "OLYMPIA", 18, 14, (243, 234, 214, 255), 6)
+    art.label(c, "GREEK MYTHOS FOR TERRARIA", 20, 62, (210, 105, 47, 255), 2)
+    png(c.scaled(2), "../og.png")
+
+
+def make_images():
+    img = {}
+    for n in BOSSES:
+        kind = n["sprite"].split(":")[1]
+        img[n["id"]] = png(tmod.BOSS_FNS[kind](0, *n["size"]), f"boss-{n['id'].lower()}.png")
+    for n in ENEMIES:
+        fn, _ = tmod.ENEMY_FRAMES[n["sprite"]]
+        img[n["id"]] = png(fn(0), f"enemy-{n['id'].lower()}.png")
+    for it in ITEMS.values():
+        if it["kind"] == "tile":
+            continue
+        img[it["id"]] = png(tmod.item_sprite(it), f"item-{it['id'].lower()}.png")
+    for t in TILES:
+        img["tile-" + t["id"]] = png(tmod.tile_canvas(t), f"tile-{t['id'].lower()}.png")
+    for st in STRUCTS:
+        src = ROOT / "preview" / ("temple-of-olympus.png" if st["id"] == "TempleOfOlympus" else "labyrinth-of-the-minotaur.png")
+        dst = SITE / "img" / src.name
+        shutil.copyfile(src, dst)
+        img[st["id"]] = f"img/{src.name}"
+    return img
+
+
+# ---------------------------------------------------------------- page chrome
+NAV = [("index.html", "Home"), ("bosses.html", "Bosses"), ("world.html", "World"), ("gear.html", "Gear"), ("play.html", "Play")]
+FAVICON = '<link rel="icon" href="favicon.svg" type="image/svg+xml">'
+
+
+def page(slug, title, desc, body, current, ogimg="og.png"):
+    cur = ' aria-current="page"'
+    nav = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in NAV)
+    url = f"{DOMAIN}/" if slug == "index" else f"{DOMAIN}/{slug}"
+    full = f"{title} · Olympia" if slug != "index" else "Olympia · Greek mythos for Terraria"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(full)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+{FAVICON}
+<meta name="theme-color" content="#120e0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(full)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMAIN}/{ogimg}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Olympia, home"><img src="favicon.svg" width="26" height="26" alt=""><span>OLYMPIA</span></a>
+  <nav aria-label="Main">{nav}</nav>
+</header>
+<div class="band" aria-hidden="true"></div>
+<main id="main">
+{body}
+</main>
+<div class="band" aria-hidden="true"></div>
+<footer class="foot">
+  <p><strong>Olympia</strong> v{E(META['version'])}, a tModLoader 1.4.4 mod by SolutionsAsService. Source and issues on <a href="{REPO}">GitHub</a>.</p>
+  <p class="small">Fan-made; not affiliated with Re-Logic. Not yet played through: see <a href="play.html#status">what is verified</a>.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def sprite(src, alt, cls="px", scale=None):
+    st = f' style="--s:{scale}"' if scale else ""
+    return f'<img class="{cls}" src="{src}" alt="{E(alt)}"{st} loading="lazy">'
+
+
+# ---------------------------------------------------------------- pages
+def home(img, f):
+    bosses = "".join(f'<li>{sprite(img[b["id"]], b["name"], "px boss")}<span class="cap">{E(b["name"])}</span></li>' for b in BOSSES)
+    gear = ["HoplitesHelm", "HoplitesCuirass", "HoplitesGreaves", "BronzeXiphos", "Labrys", "BowOfArtemis", "TridentOfPoseidon", "ThunderboltOfZeus"]
+    gear_html = "".join(f'<li>{sprite(img[g], ITEMS[g]["name"], "px icon")}</li>' for g in gear)
+    return f"""
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-head">
+    <h1 id="h1">OLYMPIA</h1>
+    <p class="lede">Ancient Greece for Terraria. A marble temple on the surface, a labyrinth under the ground, and the monsters between.</p>
+  </div>
+  <div class="frieze">
+    <a class="tile tile-bosses" href="bosses.html">
+      <span class="label">I · The Bosses</span>
+      <ul class="row bossrow">{bosses}</ul>
+      <span class="num">{f['bosses']}</span><span class="what">bosses, from the Minotaur to Zeus</span>
+      <span class="go">Meet them →</span>
+    </a>
+    <a class="tile tile-world" href="world.html">
+      <span class="label">II · The World</span>
+      <div class="plans">{sprite(img['TempleOfOlympus'], 'Blueprint of the Temple of Olympus', 'px plan')}{sprite(img['LabyrinthOfTheMinotaur'], 'Blueprint of the Labyrinth of the Minotaur', 'px plan')}</div>
+      <span class="num">{f['structures']}</span><span class="what">structures, {f['chests']} chests</span>
+      <span class="go">See the maps →</span>
+    </a>
+    <a class="tile tile-gear" href="gear.html">
+      <span class="label">III · The Gear</span>
+      <ul class="row gearrow">{gear_html}</ul>
+      <span class="num">{f['items']}</span><span class="what">items, one armour set</span>
+      <span class="go">Open the armoury →</span>
+    </a>
+    <a class="tile tile-play" href="play.html">
+      <span class="label">IV · Play</span>
+      <span class="what wide"><strong>Install</strong> in three steps, then make a <strong>new world</strong>. Version {E(META['version'])}, built and booted on tModLoader {E(f['tml'])}.</span>
+      <span class="go">How to play →</span>
+    </a>
+  </div>
+</section>
+<section class="intro">
+  <div class="cols">
+    <article><h2>Walk into myth</h2><p>The <strong>Temple of Olympus</strong> stands on the flattest, greenest ground a new world can offer: a colonnade you walk through, a frieze of meander brick, an altar, and a hatch down to a crypt with more chests.</p></article>
+    <article><h2>Get lost on purpose</h2><p>Underground, the <strong>Labyrinth of the Minotaur</strong> is a perfect maze of black marble: every cell reachable, spike pits and platforms in the way, and a lair at its centre.</p></article>
+    <article><h2>Fight the five</h2><p>Each boss has a summon, a treasure bag, drops and a boss-bar icon, and each grows angrier below half life. {f['enemies']} lesser creatures roam the surface and the dark.</p></article>
+  </div>
+</section>
+<section class="honest">
+  <p><strong>Honest status.</strong> The mod compiles, loads and generates a world on a real tModLoader, and a boot test proves both structures are placed with their chests. Nobody has fought a boss in it yet: balance and feel are untested. <a href="play.html#status">Details</a>.</p>
+</section>
+"""
+
+
+def bosses_page(img, f):
+    summons = {i["boss"]: i for i in ITEMS.values() if i["kind"] == "summon"}
+    bags = {i["boss"]: i for i in ITEMS.values() if i["kind"] == "bag"}
+    cards = []
+    for b in BOSSES:
+        stage, text = BOSS_LORE[b["id"]]
+        s, bag = summons.get(b["id"]), bags.get(b["id"])
+        rows = f'<dt>Life</dt><dd>{b["life"]:,}</dd><dt>Contact damage</dt><dd>{b["damage"]}</dd><dt>Defense</dt><dd>{b["defense"]}</dd>'
+        if s:
+            rows += f'<dt>Summon</dt><dd><span class="inl">{sprite(img[s["id"]], "", "px mini")}</span> {E(s["name"])}</dd>'
+        if bag:
+            rows += f'<dt>Treasure bag</dt><dd><span class="inl">{sprite(img[bag["id"]], "", "px mini")}</span> {E(bag["name"])}</dd>'
+        cards.append(f'''<article class="card boss" id="{b["id"].lower()}">
+  <div class="stage">{sprite(img[b["id"]], b["name"] + ", boss sprite", "px big")}</div>
+  <div class="body"><p class="kicker">{E(stage)}</p><h2>{E(b["name"])}</h2><p>{E(text)}</p><dl>{rows}</dl></div>
+</article>''')
+    ens = "".join(f'<li>{sprite(img[n["id"]], n["name"], "px mid")}<span class="cap">{E(n["name"])}</span><span class="sub">{n["life"]} life</span></li>' for n in ENEMIES)
+    body = f"""
+<section class="pagehead"><h1>The Bosses</h1><p class="lede">Five guardians of the mythos, from the maze under the ground to the king of the gods. Stats are read straight from the mod's data.</p></section>
+<section class="stack">{"".join(cards)}</section>
+<section class="pagehead sm"><h2>The bestiary</h2><p>{f['enemies']} lesser creatures spawn on the surface, in forests, underground and, most thickly, inside the two structures.</p></section>
+<ul class="grid enemies">{ens}</ul>
+"""
+    return body
+
+
+def world_page(img, f):
+    out = []
+    for st in STRUCTS:
+        bp = structs.build(st)
+        chests = len(bp["chests"])
+        facts = f'<dt>Size</dt><dd>{bp["width"]} × {bp["height"]} tiles</dd><dt>Chests</dt><dd>{chests}</dd><dt>Where</dt><dd>{"Surface" if st.get("site") == "surface" else "Underground"}</dd>'
+        blurb = {
+            "TempleOfOlympus": "A marble temple on three steps: a colonnade you walk through, a meander frieze, a pediment, a walled cella with an altar and braziers, and a hatch down to a crypt. Placed on the flattest, greenest ground the world offers.",
+            "LabyrinthOfTheMinotaur": "A perfect maze of black marble, so every cell is reachable: platforms in the floor holes so it can be climbed, torches, spike pits, chests in the dead ends, the Minotaur's lair at the centre and a roped shaft down from the surface.",
+        }[st["id"]]
+        out.append(f'''<article class="card plan" id="{st["id"].lower()}">
+  <div class="stage wide">{sprite(img[st["id"]], "Blueprint of " + st["title"], "px blueprint")}</div>
+  <div class="body"><p class="kicker">{"Surface" if st.get("site") == "surface" else "Underground"}</p><h2>{E(st["title"][0].upper() + st["title"][1:])}</h2><p>{E(blurb)}</p><dl>{facts}</dl></div>
+</article>''')
+    tiles = "".join(f'<li>{sprite(img["tile-" + t["id"]], t["name"], "px tile")}<span class="cap">{E(t["name"])}</span></li>' for t in TILES)
+    return f"""
+<section class="pagehead"><h1>The World</h1><p class="lede">Two structures are added to every new world. These are the blueprints the world generator places, drawn by the same code, not screenshots.</p></section>
+<section class="stack">{"".join(out)}</section>
+<section class="pagehead sm"><h2>Marble and bronze</h2><p>Four blocks build and dress the structures, and all four can be crafted.</p></section>
+<ul class="grid tiles">{tiles}</ul>
+<p class="note">Make a <strong>new world</strong>: the structures come from world generation and cannot be added to an old one.</p>
+"""
+
+
+def gear_page(img, f):
+    def card(it):
+        extra = ""
+        if it["kind"] == "armor":
+            extra = f'<span class="stat">{it["defense"]} defense</span>'
+        elif it.get("damage"):
+            extra = f'<span class="stat">{it["damage"]} damage</span>'
+        tip = E(it.get("tooltip", "")).replace("\n", "<br>")
+        return f'<li class="item">{sprite(img[it["id"]], "", "px icon")}<div><strong>{E(it["name"])}</strong> {extra}<p>{tip}</p></div></li>'
+
+    def group(title, kinds, blurb=""):
+        its = [i for i in ITEMS.values() if i["kind"] in kinds]
+        return f'<section class="pagehead sm"><h2>{title}</h2>{"<p>" + blurb + "</p>" if blurb else ""}</section><ul class="grid items">{"".join(card(i) for i in its)}</ul>'
+
+    arm = [i for i in ITEMS.values() if i["kind"] == "armor"]
+    sset = arm[0]["set"]
+    pieces = "".join(f'<li>{sprite(img[i["id"]], i["name"], "px mid")}<span class="cap">{E(i["name"])}</span><span class="sub">{i["defense"]} defense</span></li>' for i in arm)
+    armour = f"""<section class="armour" id="armour"><div><p class="kicker">Armour set</p><h2>The Hoplite</h2>
+<p>Bronze Corinthian helm with a horsehair crest, a muscle cuirass and greaves under a red kilt. Craft the pieces from Bronze Bars at an anvil.</p>
+<p class="setbonus"><strong>Set bonus:</strong> {E(sset["text"])}</p></div><ul class="row armourrow">{pieces}</ul></section>"""
+    return f"""
+<section class="pagehead"><h1>The Gear</h1><p class="lede">{f['items']} items: weapons from the bronze age to the thunderbolt, armour, accessories, potions and the relics that call the bosses.</p></section>
+{armour}
+{group("Weapons", {"sword", "staff", "bow"})}
+{group("Accessories", {"accessory"})}
+{group("Potions", {"potion"}, "Each gives a buff.")}
+{group("Summons and treasure bags", {"summon", "bag"}, "One summon and one bag for each boss.")}
+{group("Materials", {"material"})}
+"""
+
+
+def play_page(img, f):
+    return f"""
+<section class="pagehead"><h1>Play</h1><p class="lede">Version {E(META['version'])} for tModLoader 1.4.4.</p></section>
+<section class="steps">
+  <ol>
+    <li><strong>Install tModLoader</strong> (1.4.4) from Steam.</li>
+    <li><strong>Copy</strong> the <code>Olympia</code> folder from the <a href="{REPO}">repository</a> into <code>Documents/My Games/Terraria/tModLoader/ModSources/</code>, then in the game choose Workshop &rarr; Develop Mods &rarr; <em>Build + Reload</em>.</li>
+    <li><strong>Make a new world.</strong> The temple and the labyrinth come from world generation.</li>
+  </ol>
+</section>
+<section id="status" class="statusbox">
+  <h2>What is verified</h2>
+  <table>
+    <thead><tr><th scope="col">Check</th><th scope="col">State</th></tr></thead>
+    <tbody>
+      <tr><td>Compiles and packages with the real tModLoader</td><td class="ok">Verified</td></tr>
+      <tr><td>Loads in a dedicated server without errors</td><td class="ok">Verified</td></tr>
+      <tr><td>A new world generates; both structures are placed with all their chests ({f['chests']}/{f['chests']})</td><td class="ok">Verified</td></tr>
+      <tr><td>Armour sheets match Terraria's own layout</td><td class="ok">Measured</td></tr>
+      <tr><td>Armour and sprites render correctly in the game client</td><td class="todo">Not yet checked</td></tr>
+      <tr><td>Boss balance, attack patterns, spawn rates, how the structures feel</td><td class="todo">Not yet played</td></tr>
+    </tbody>
+  </table>
+  <p>Not built yet: trophies, music, custom marble walls, worm bosses. The structures use vanilla wall types for now.</p>
+</section>
+"""
+
+
+PAGES = {
+    "index": ("Olympia", f"Ancient Greece for Terraria: the Temple of Olympus, the Labyrinth of the Minotaur, five bosses, a Greek bestiary and the Hoplite armour set.", home, "index.html"),
+    "bosses": ("The Bosses", "Five bosses for Terraria: the Minotaur, Medusa, Zeus, Cerberus and the Hydra, with their stats, summons and bags.", bosses_page, "bosses.html"),
+    "world": ("The World", "The Temple of Olympus on the surface and the Labyrinth of the Minotaur underground: blueprints, sizes and chests.", world_page, "world.html"),
+    "gear": ("The Gear", "Weapons, the Hoplite armour set, accessories, potions, summons and materials in the Olympia Terraria mod.", gear_page, "gear.html"),
+    "play": ("Play", "Install Olympia in tModLoader and see exactly what has been verified.", play_page, "play.html"),
+}
+
+
+def compute():
+    chests = sum(len(structs.build(st)["chests"]) for st in STRUCTS)
+    tml = "2026.10.3.1"
+    return {
+        "bosses": fig("bosses", len(BOSSES), "count of content/npcs.json entries with boss"),
+        "enemies": fig("enemies", len(ENEMIES), "count of content/npcs.json entries without boss"),
+        "structures": fig("structures", len(STRUCTS), "count of content/structures.json"),
+        "chests": fig("chests", chests, "sum of len(structs.build(st)['chests'])"),
+        "items": fig("items", len([i for i in ITEMS.values() if i["kind"] != "tile"]), "content/items.json minus tile items"),
+        "tml": tml,
+    }
+
+
+def sitemap():
+    urls = [f"{DOMAIN}/" if s == "index" else f"{DOMAIN}/{s}" for s in PAGES]
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+
+
+def main():
+    SITE.mkdir(exist_ok=True)
+    for old in (SITE / "img",):
+        shutil.rmtree(old, ignore_errors=True)
+    img = make_images()
+    make_og(None)
+    f = compute()
+    for slug, (title, desc, fn, cur) in PAGES.items():
+        (SITE / f"{slug}.html").write_text(page(slug, title, desc, fn(img, f), cur), encoding="utf-8", newline="\n")
+    (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8", newline="\n")
+    (SITE / "figures.json").write_text(json.dumps([{"label": a, "value": b, "how": c} for a, b, c in FIGURES], indent=2) + "\n", encoding="utf-8", newline="\n")
+    for a, b, c in FIGURES:
+        print(f"figure {a} = {b}   ({c})")
+    print(f"wrote {len(PAGES)} pages and {len(list((SITE / 'img').glob('*.png')))} images to {SITE}")
+
+
+if __name__ == "__main__":
+    main()

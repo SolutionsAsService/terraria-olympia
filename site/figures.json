@@ -1,0 +1,27 @@
+[
+  {
+    "label": "bosses",
+    "value": 5,
+    "how": "count of content/npcs.json entries with boss"
+  },
+  {
+    "label": "enemies",
+    "value": 5,
+    "how": "count of content/npcs.json entries without boss"
+  },
+  {
+    "label": "structures",
+    "value": 2,
+    "how": "count of content/structures.json"
+  },
+  {
+    "label": "chests",
+    "value": 13,
+    "how": "sum of len(structs.build(st)['chests'])"
+  },
+  {
+    "label": "items",
+    "value": 36,
+    "how": "content/items.json minus tile items"
+  }
+]

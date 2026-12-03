@@ -11,7 +11,7 @@
 ## Next (not built)
 
 * Done in 0.2.0: **Cerberus** (ground boss) and **the Hydra** (hover boss; three weaving necks, not a worm).
-* Still to do: **Poseidon** and **Hades** (an underworld temple); **Pegasus** and **chariot** mounts; a Delphi oracle (Town NPC); armour (needs the equip-sheet layout verified).
-* Armour sets (the Hoplite, Spartan and Olympian sets) once the equip sheets can be drawn on the player template.
+* Still to do: **Poseidon** and **Hades** (an underworld temple); **Pegasus** and **chariot** mounts; a Delphi oracle (Town NPC); armour beyond the Hoplite set.
+* Armour: the **Hoplite set is built** (2026-12-03; equip sheets measured from the installed game). Still to do: the Spartan and Olympian sets, and checking the Hoplite set on a player in the game client.
 * A **Town NPC** (an oracle who sells maps of the labyrinth), a **Delphi** biome with an oracle chamber, olive groves and amphorae, custom marble walls and furniture, music and trophies.
 * Multiplayer checks and balance from real play.
