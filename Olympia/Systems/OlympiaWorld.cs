@@ -16,6 +16,8 @@ namespace Olympia.Systems
         public static bool downedHydra;
         public static Rectangle TempleOfOlympusArea;
         public static Rectangle LabyrinthOfTheMinotaurArea;
+        public static Rectangle ColossusOfRhodesArea;
+        public static Rectangle OracleShrineArea;
 
         public static bool InArea(Player player, Rectangle area)
         {
@@ -31,6 +33,8 @@ namespace Olympia.Systems
             downedHydra = false;
             TempleOfOlympusArea = Rectangle.Empty;
             LabyrinthOfTheMinotaurArea = Rectangle.Empty;
+            ColossusOfRhodesArea = Rectangle.Empty;
+            OracleShrineArea = Rectangle.Empty;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -48,6 +52,14 @@ namespace Olympia.Systems
             tag["LabyrinthOfTheMinotaurY"] = LabyrinthOfTheMinotaurArea.Y;
             tag["LabyrinthOfTheMinotaurW"] = LabyrinthOfTheMinotaurArea.Width;
             tag["LabyrinthOfTheMinotaurH"] = LabyrinthOfTheMinotaurArea.Height;
+            tag["ColossusOfRhodesX"] = ColossusOfRhodesArea.X;
+            tag["ColossusOfRhodesY"] = ColossusOfRhodesArea.Y;
+            tag["ColossusOfRhodesW"] = ColossusOfRhodesArea.Width;
+            tag["ColossusOfRhodesH"] = ColossusOfRhodesArea.Height;
+            tag["OracleShrineX"] = OracleShrineArea.X;
+            tag["OracleShrineY"] = OracleShrineArea.Y;
+            tag["OracleShrineW"] = OracleShrineArea.Width;
+            tag["OracleShrineH"] = OracleShrineArea.Height;
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -59,6 +71,8 @@ namespace Olympia.Systems
             downedHydra = tag.ContainsKey("downedHydra");
             TempleOfOlympusArea = new Rectangle(tag.GetInt("TempleOfOlympusX"), tag.GetInt("TempleOfOlympusY"), tag.GetInt("TempleOfOlympusW"), tag.GetInt("TempleOfOlympusH"));
             LabyrinthOfTheMinotaurArea = new Rectangle(tag.GetInt("LabyrinthOfTheMinotaurX"), tag.GetInt("LabyrinthOfTheMinotaurY"), tag.GetInt("LabyrinthOfTheMinotaurW"), tag.GetInt("LabyrinthOfTheMinotaurH"));
+            ColossusOfRhodesArea = new Rectangle(tag.GetInt("ColossusOfRhodesX"), tag.GetInt("ColossusOfRhodesY"), tag.GetInt("ColossusOfRhodesW"), tag.GetInt("ColossusOfRhodesH"));
+            OracleShrineArea = new Rectangle(tag.GetInt("OracleShrineX"), tag.GetInt("OracleShrineY"), tag.GetInt("OracleShrineW"), tag.GetInt("OracleShrineH"));
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -76,6 +90,14 @@ namespace Olympia.Systems
             writer.Write(LabyrinthOfTheMinotaurArea.Y);
             writer.Write(LabyrinthOfTheMinotaurArea.Width);
             writer.Write(LabyrinthOfTheMinotaurArea.Height);
+            writer.Write(ColossusOfRhodesArea.X);
+            writer.Write(ColossusOfRhodesArea.Y);
+            writer.Write(ColossusOfRhodesArea.Width);
+            writer.Write(ColossusOfRhodesArea.Height);
+            writer.Write(OracleShrineArea.X);
+            writer.Write(OracleShrineArea.Y);
+            writer.Write(OracleShrineArea.Width);
+            writer.Write(OracleShrineArea.Height);
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -87,6 +109,8 @@ namespace Olympia.Systems
             downedHydra = reader.ReadBoolean();
             TempleOfOlympusArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             LabyrinthOfTheMinotaurArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            ColossusOfRhodesArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            OracleShrineArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
         }
     }
 }
