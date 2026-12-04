@@ -159,8 +159,8 @@
         "movement": "ground",
         "sprite": "boss:minotaur",
         "size": [
-            90,
-            110
+            190,
+            216
         ],
         "life": 3600,
         "damage": 36,
@@ -215,8 +215,8 @@
         "boss": true,
         "sprite": "boss:medusa",
         "size": [
-            100,
-            120
+            180,
+            230
         ],
         "life": 12000,
         "damage": 72,
@@ -274,8 +274,8 @@
         "boss": true,
         "sprite": "boss:zeus",
         "size": [
-            130,
-            150
+            240,
+            270
         ],
         "life": 46000,
         "damage": 120,
@@ -347,8 +347,8 @@
         "movement": "ground",
         "sprite": "boss:cerberus",
         "size": [
-            110,
-            80
+            264,
+            184
         ],
         "life": 5200,
         "damage": 44,
@@ -399,8 +399,8 @@
         "boss": true,
         "sprite": "boss:hydra",
         "size": [
-            120,
-            130
+            250,
+            284
         ],
         "life": 8800,
         "damage": 58,

@@ -20,8 +20,8 @@ namespace Olympia.NPCs
 
         public override void SetDefaults()
         {
-            NPC.width = 110;
-            NPC.height = 80;
+            NPC.width = 264;
+            NPC.height = 184;
             NPC.damage = 44;
             NPC.defense = 14;
             NPC.lifeMax = 5200;

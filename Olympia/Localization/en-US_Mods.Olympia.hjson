@@ -2,260 +2,533 @@ Mods: {
 	Olympia: {
 		Items: {
 			HoplitesHelm: {
-				DisplayName: '''Hoplite's Helm'''
-				Tooltip: '''6% increased damage'''
+				DisplayName: Hoplite's Helm
+				Tooltip: 6% increased damage
 			}
+
 			HoplitesCuirass: {
-				DisplayName: '''Hoplite's Cuirass'''
-				Tooltip: '''Increases maximum life by 20'''
+				DisplayName: Hoplite's Cuirass
+				Tooltip: Increases maximum life by 20
 			}
+
 			HoplitesGreaves: {
-				DisplayName: '''Hoplite's Greaves'''
-				Tooltip: '''Increases movement speed by 10%'''
+				DisplayName: Hoplite's Greaves
+				Tooltip: Increases movement speed by 10%
 			}
+
 			BronzeBar: {
-				DisplayName: '''Bronze Bar'''
-				Tooltip: '''A bar of hammered bronze.'''
+				DisplayName: Bronze Bar
+				Tooltip: A bar of hammered bronze.
 			}
+
 			GorgonScale: {
-				DisplayName: '''Gorgon Scale'''
-				Tooltip: '''A scale that was once stone.'''
+				DisplayName: Gorgon Scale
+				Tooltip: A scale that was once stone.
 			}
+
 			LightningFragment: {
-				DisplayName: '''Lightning Fragment'''
-				Tooltip: '''A bolt that stayed.'''
+				DisplayName: Lightning Fragment
+				Tooltip: A bolt that stayed.
 			}
+
 			AmbrosiaFlower: {
-				DisplayName: '''Ambrosia Flower'''
-				Tooltip: '''It grows only where the gods have walked.'''
+				DisplayName: Ambrosia Flower
+				Tooltip: It grows only where the gods have walked.
 			}
+
 			BronzeXiphos: {
-				DisplayName: '''Bronze Xiphos'''
-				Tooltip: '''A leaf-bladed short sword.'''
+				DisplayName: Bronze Xiphos
+				Tooltip: A leaf-bladed short sword.
 			}
+
 			Labrys: {
-				DisplayName: '''Labrys'''
-				Tooltip: '''The double axe of the labyrinth. Strikes hard and slowly.'''
+				DisplayName: Labrys
+				Tooltip: The double axe of the labyrinth. Strikes hard and slowly.
 			}
+
 			BowOfArtemis: {
-				DisplayName: '''Bow of Artemis'''
-				Tooltip: '''Never lets a shot go astray.
-Uses arrows.'''
+				DisplayName: Bow of Artemis
+				Tooltip:
+					'''
+					Never lets a shot go astray.
+					Uses arrows.
+					'''
 			}
+
 			TridentOfPoseidon: {
-				DisplayName: '''Trident of Poseidon'''
-				Tooltip: '''Throws a piercing wave.'''
+				DisplayName: Trident of Poseidon
+				Tooltip: Throws a piercing wave.
 			}
+
 			ThunderboltOfZeus: {
-				DisplayName: '''Thunderbolt of Zeus'''
-				Tooltip: '''Hurls a bolt of the king's own lightning.'''
+				DisplayName: Thunderbolt of Zeus
+				Tooltip: Hurls a bolt of the king's own lightning.
 			}
+
 			AegisShield: {
-				DisplayName: '''Aegis'''
-				Tooltip: '''Increases defense by 6
-Immunity to knockback'''
+				DisplayName: Aegis
+				Tooltip:
+					'''
+					Increases defense by 6
+					Immunity to knockback
+					'''
 			}
+
 			WingedSandals: {
-				DisplayName: '''Winged Sandals'''
-				Tooltip: '''Increases movement speed and jump height'''
+				DisplayName: Winged Sandals
+				Tooltip: Increases movement speed and jump height
 			}
+
 			LaurelWreath: {
-				DisplayName: '''Laurel Wreath'''
-				Tooltip: '''Increases damage by 6%
-Increases critical strike chance by 7%'''
+				DisplayName: Laurel Wreath
+				Tooltip:
+					'''
+					Increases damage by 6%
+					Increases critical strike chance by 7%
+					'''
 			}
+
 			GorgonsEye: {
-				DisplayName: '''Gorgon's Eye'''
-				Tooltip: '''Increases damage by 10%
-Increases critical strike chance by 8%'''
+				DisplayName: Gorgon's Eye
+				Tooltip:
+					'''
+					Increases damage by 10%
+					Increases critical strike chance by 8%
+					'''
 			}
+
 			CloakOfOlympus: {
-				DisplayName: '''Cloak of Olympus'''
-				Tooltip: '''Increases damage by 14%
-Increases maximum life by 80
-Increases life regeneration'''
+				DisplayName: Cloak of Olympus
+				Tooltip:
+					'''
+					Increases damage by 14%
+					Increases maximum life by 80
+					Increases life regeneration
+					'''
 			}
+
 			Ambrosia: {
-				DisplayName: '''Ambrosia'''
-				Tooltip: '''Food of the gods.'''
+				DisplayName: Ambrosia
+				Tooltip: Food of the gods.
 			}
+
 			NectarOfTheGods: {
-				DisplayName: '''Nectar of the Gods'''
-				Tooltip: '''A draught that makes mortals bold.'''
+				DisplayName: Nectar of the Gods
+				Tooltip: A draught that makes mortals bold.
 			}
+
 			WineOfDionysus: {
-				DisplayName: '''Wine of Dionysus'''
-				Tooltip: '''Dark, sweet and dangerous.'''
+				DisplayName: Wine of Dionysus
+				Tooltip: Dark, sweet and dangerous.
 			}
+
 			HornOfTheLabyrinth: {
-				DisplayName: '''Horn of the Labyrinth'''
-				Tooltip: '''Calls the bull that lives in the maze.
-Summons the Minotaur.'''
+				DisplayName: Horn of the Labyrinth
+				Tooltip:
+					'''
+					Calls the bull that lives in the maze.
+					Summons the Minotaur.
+					'''
 			}
+
 			MirrorOfPerseus: {
-				DisplayName: '''Mirror of Perseus'''
-				Tooltip: '''Do not look directly.
-Summons Medusa.'''
+				DisplayName: Mirror of Perseus
+				Tooltip:
+					'''
+					Do not look directly.
+					Summons Medusa.
+					'''
 			}
+
 			OfferingToZeus: {
-				DisplayName: '''Offering to Zeus'''
-				Tooltip: '''Burnt on a high place, it is answered.
-Summons Zeus.'''
+				DisplayName: Offering to Zeus
+				Tooltip:
+					'''
+					Burnt on a high place, it is answered.
+					Summons Zeus.
+					'''
 			}
+
 			MinotaurBag: {
-				DisplayName: '''Treasure Bag (The Minotaur)'''
-				Tooltip: '''{$CommonItemTooltip.RightClickToOpen}'''
+				DisplayName: Treasure Bag (The Minotaur)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
+
 			MedusaBag: {
-				DisplayName: '''Treasure Bag (Medusa)'''
-				Tooltip: '''{$CommonItemTooltip.RightClickToOpen}'''
+				DisplayName: Treasure Bag (Medusa)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
+
 			ZeusBag: {
-				DisplayName: '''Treasure Bag (Zeus)'''
-				Tooltip: '''{$CommonItemTooltip.RightClickToOpen}'''
+				DisplayName: Treasure Bag (Zeus)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
+
 			CerberusFang: {
-				DisplayName: '''Cerberus Fang'''
-				Tooltip: '''Taken from the hound at the gate.'''
+				DisplayName: Cerberus Fang
+				Tooltip: Taken from the hound at the gate.
 			}
+
 			HydraScale: {
-				DisplayName: '''Hydra Scale'''
-				Tooltip: '''It grows back, twice.'''
+				DisplayName: Hydra Scale
+				Tooltip: It grows back, twice.
 			}
+
 			HoneyCakeOfCerberus: {
-				DisplayName: '''Honey Cake of Cerberus'''
-				Tooltip: '''Sweet and drugged. The hound at the gate is hungry.
-Summons Cerberus.'''
+				DisplayName: Honey Cake of Cerberus
+				Tooltip:
+					'''
+					Sweet and drugged. The hound at the gate is hungry.
+					Summons Cerberus.
+					'''
 			}
+
 			LernaeanLure: {
-				DisplayName: '''Lernaean Lure'''
-				Tooltip: '''Stir the marsh and it answers.
-Summons the Hydra.'''
+				DisplayName: Lernaean Lure
+				Tooltip:
+					'''
+					Stir the marsh and it answers.
+					Summons the Hydra.
+					'''
 			}
+
 			HellfangBlade: {
-				DisplayName: '''Hellfang Blade'''
-				Tooltip: '''A fang the length of a forearm, still warm.'''
+				DisplayName: Hellfang Blade
+				Tooltip: A fang the length of a forearm, still warm.
 			}
+
 			ChainsOfHades: {
-				DisplayName: '''Chains of Hades'''
-				Tooltip: '''Immune to knockback
-Increases damage by 8%'''
+				DisplayName: Chains of Hades
+				Tooltip:
+					'''
+					Immune to knockback
+					Increases damage by 8%
+					'''
 			}
+
 			LernaeanBow: {
-				DisplayName: '''Lernaean Bow'''
-				Tooltip: '''Every arrow is dipped in the Hydra's blood.
-Uses arrows.'''
+				DisplayName: Lernaean Bow
+				Tooltip:
+					'''
+					Every arrow is dipped in the Hydra's blood.
+					Uses arrows.
+					'''
 			}
+
 			HydraHeart: {
-				DisplayName: '''Hydra Heart'''
-				Tooltip: '''Greatly increases life regeneration'''
+				DisplayName: Hydra Heart
+				Tooltip: Greatly increases life regeneration
 			}
+
 			CerberusBag: {
-				DisplayName: '''Treasure Bag (Cerberus)'''
-				Tooltip: '''{$CommonItemTooltip.RightClickToOpen}'''
+				DisplayName: Treasure Bag (Cerberus)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
+
 			HydraBag: {
-				DisplayName: '''Treasure Bag (The Hydra)'''
-				Tooltip: '''{$CommonItemTooltip.RightClickToOpen}'''
+				DisplayName: Treasure Bag (The Hydra)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
+
 			OlympianMarble: {
-				DisplayName: '''Olympian Marble'''
-				Tooltip: '''White marble veined with grey.'''
+				DisplayName: Olympian Marble
+				Tooltip: ""
 			}
+
 			BlackMarble: {
-				DisplayName: '''Black Marble'''
-				Tooltip: '''The stone of the underworld and the maze.'''
+				DisplayName: Black Marble
+				Tooltip: ""
 			}
+
 			MeanderBrick: {
-				DisplayName: '''Meander Brick'''
-				Tooltip: '''Marble cut with the Greek key.'''
+				DisplayName: Meander Brick
+				Tooltip: ""
 			}
+
 			BronzePlate: {
-				DisplayName: '''Bronze Plate'''
-				Tooltip: '''Riveted bronze, for altars and doors.'''
-			}
-			OlympianMarble: {
-				DisplayName: '''Olympian Marble'''
-				Tooltip: ""
-			}
-			BlackMarble: {
-				DisplayName: '''Black Marble'''
-				Tooltip: ""
-			}
-			MeanderBrick: {
-				DisplayName: '''Meander Brick'''
-				Tooltip: ""
-			}
-			BronzePlate: {
-				DisplayName: '''Bronze Plate'''
+				DisplayName: Bronze Plate
 				Tooltip: ""
 			}
 		}
+
 		NPCs: {
-			Hoplite: {
-				DisplayName: '''Hoplite'''
-			}
-			Satyr: {
-				DisplayName: '''Satyr'''
-			}
-			Cyclops: {
-				DisplayName: '''Cyclops'''
-			}
-			StymphalianBird: {
-				DisplayName: '''Stymphalian Bird'''
-			}
-			GorgonSnake: {
-				DisplayName: '''Gorgon Snake'''
-			}
-			Minotaur: {
-				DisplayName: '''The Minotaur'''
-			}
-			Medusa: {
-				DisplayName: '''Medusa'''
-			}
-			Zeus: {
-				DisplayName: '''Zeus, King of the Gods'''
-			}
-			Cerberus: {
-				DisplayName: '''Cerberus'''
-			}
-			Hydra: {
-				DisplayName: '''The Hydra'''
-			}
+			Hoplite.DisplayName: Hoplite
+			Satyr.DisplayName: Satyr
+			Cyclops.DisplayName: Cyclops
+			StymphalianBird.DisplayName: Stymphalian Bird
+			GorgonSnake.DisplayName: Gorgon Snake
+			Minotaur.DisplayName: The Minotaur
+			Medusa.DisplayName: Medusa
+			Zeus.DisplayName: Zeus, King of the Gods
+			Cerberus.DisplayName: Cerberus
+			Hydra.DisplayName: The Hydra
 		}
+
 		Projectiles: {
-			ZeusLightning: {
-				DisplayName: '''Lightning'''
-			}
-			SnakeSpit: {
-				DisplayName: '''Venom Spit'''
-			}
-			StompDebris: {
-				DisplayName: '''Debris'''
-			}
-			ThunderBolt: {
-				DisplayName: '''Thunderbolt'''
-			}
-			PoseidonWave: {
-				DisplayName: '''Wave'''
-			}
+			ZeusLightning.DisplayName: Lightning
+			SnakeSpit.DisplayName: Venom Spit
+			StompDebris.DisplayName: Debris
+			ThunderBolt.DisplayName: Thunderbolt
+			PoseidonWave.DisplayName: Wave
 		}
+
 		Buffs: {
 			AmbrosiaBuff: {
-				DisplayName: '''Ambrosia'''
-				Description: '''Life regeneration is greatly increased'''
+				DisplayName: Ambrosia
+				Description: Life regeneration is greatly increased
 			}
+
 			OlympianBlessing: {
-				DisplayName: '''Olympian Blessing'''
-				Description: '''Damage and critical strike chance increased'''
+				DisplayName: Olympian Blessing
+				Description: Damage and critical strike chance increased
 			}
+
 			Revelry: {
-				DisplayName: '''Revelry'''
-				Description: '''Run faster and strike truer'''
+				DisplayName: Revelry
+				Description: Run faster and strike truer
 			}
 		}
-		SetBonus: {
-			HopliteArmor: '''+4 defense, +8% damage. Hold the line.'''
-		}
+
+		SetBonus.HopliteArmor: +4 defense, +8% damage. Hold the line.
 	}
+}
+
+Buffs: {
+	AmbrosiaBuff: {
+		DisplayName: Ambrosia Buff
+		Description: Mods.Olympia.Buffs.AmbrosiaBuff.Description
+	}
+
+	OlympianBlessing: {
+		DisplayName: Olympian Blessing
+		Description: Mods.Olympia.Buffs.OlympianBlessing.Description
+	}
+
+	Revelry: {
+		DisplayName: Revelry
+		Description: Mods.Olympia.Buffs.Revelry.Description
+	}
+}
+
+Items: {
+	AegisShield: {
+		DisplayName: Aegis Shield
+		Tooltip: ""
+	}
+
+	Ambrosia: {
+		DisplayName: Ambrosia
+		Tooltip: ""
+	}
+
+	AmbrosiaFlower: {
+		DisplayName: Ambrosia Flower
+		Tooltip: ""
+	}
+
+	BlackMarble: {
+		DisplayName: Black Marble
+		Tooltip: ""
+	}
+
+	BowOfArtemis: {
+		DisplayName: Bow Of Artemis
+		Tooltip: ""
+	}
+
+	BronzeBar: {
+		DisplayName: Bronze Bar
+		Tooltip: ""
+	}
+
+	BronzePlate: {
+		DisplayName: Bronze Plate
+		Tooltip: ""
+	}
+
+	BronzeXiphos: {
+		DisplayName: Bronze Xiphos
+		Tooltip: ""
+	}
+
+	CerberusBag: {
+		DisplayName: Cerberus Bag
+		Tooltip: ""
+	}
+
+	CerberusFang: {
+		DisplayName: Cerberus Fang
+		Tooltip: ""
+	}
+
+	ChainsOfHades: {
+		DisplayName: Chains Of Hades
+		Tooltip: ""
+	}
+
+	CloakOfOlympus: {
+		DisplayName: Cloak Of Olympus
+		Tooltip: ""
+	}
+
+	GorgonScale: {
+		DisplayName: Gorgon Scale
+		Tooltip: ""
+	}
+
+	GorgonsEye: {
+		DisplayName: Gorgons Eye
+		Tooltip: ""
+	}
+
+	HellfangBlade: {
+		DisplayName: Hellfang Blade
+		Tooltip: ""
+	}
+
+	HoneyCakeOfCerberus: {
+		DisplayName: Honey Cake Of Cerberus
+		Tooltip: ""
+	}
+
+	HoplitesCuirass: {
+		DisplayName: Hoplites Cuirass
+		Tooltip: ""
+	}
+
+	HoplitesGreaves: {
+		DisplayName: Hoplites Greaves
+		Tooltip: ""
+	}
+
+	HoplitesHelm: {
+		DisplayName: Hoplites Helm
+		Tooltip: ""
+	}
+
+	HornOfTheLabyrinth: {
+		DisplayName: Horn Of The Labyrinth
+		Tooltip: ""
+	}
+
+	HydraBag: {
+		DisplayName: Hydra Bag
+		Tooltip: ""
+	}
+
+	HydraHeart: {
+		DisplayName: Hydra Heart
+		Tooltip: ""
+	}
+
+	HydraScale: {
+		DisplayName: Hydra Scale
+		Tooltip: ""
+	}
+
+	Labrys: {
+		DisplayName: Labrys
+		Tooltip: ""
+	}
+
+	LaurelWreath: {
+		DisplayName: Laurel Wreath
+		Tooltip: ""
+	}
+
+	LernaeanBow: {
+		DisplayName: Lernaean Bow
+		Tooltip: ""
+	}
+
+	LernaeanLure: {
+		DisplayName: Lernaean Lure
+		Tooltip: ""
+	}
+
+	LightningFragment: {
+		DisplayName: Lightning Fragment
+		Tooltip: ""
+	}
+
+	MeanderBrick: {
+		DisplayName: Meander Brick
+		Tooltip: ""
+	}
+
+	MedusaBag: {
+		DisplayName: Medusa Bag
+		Tooltip: ""
+	}
+
+	MinotaurBag: {
+		DisplayName: Minotaur Bag
+		Tooltip: ""
+	}
+
+	MirrorOfPerseus: {
+		DisplayName: Mirror Of Perseus
+		Tooltip: ""
+	}
+
+	NectarOfTheGods: {
+		DisplayName: Nectar Of The Gods
+		Tooltip: ""
+	}
+
+	OfferingToZeus: {
+		DisplayName: Offering To Zeus
+		Tooltip: ""
+	}
+
+	OlympianMarble: {
+		DisplayName: Olympian Marble
+		Tooltip: ""
+	}
+
+	ThunderboltOfZeus: {
+		DisplayName: Thunderbolt Of Zeus
+		Tooltip: ""
+	}
+
+	TridentOfPoseidon: {
+		DisplayName: Trident Of Poseidon
+		Tooltip: ""
+	}
+
+	WineOfDionysus: {
+		DisplayName: Wine Of Dionysus
+		Tooltip: ""
+	}
+
+	WingedSandals: {
+		DisplayName: Winged Sandals
+		Tooltip: ""
+	}
+
+	ZeusBag: {
+		DisplayName: Zeus Bag
+		Tooltip: ""
+	}
+}
+
+NPCs: {
+	Cerberus.DisplayName: Cerberus
+	Cyclops.DisplayName: Cyclops
+	GorgonSnake.DisplayName: Gorgon Snake
+	Hoplite.DisplayName: Hoplite
+	Hydra.DisplayName: Hydra
+	Medusa.DisplayName: Medusa
+	Minotaur.DisplayName: Minotaur
+	Satyr.DisplayName: Satyr
+	StymphalianBird.DisplayName: Stymphalian Bird
+	Zeus.DisplayName: Zeus
+}
+
+Projectiles: {
+	PoseidonWave.DisplayName: Poseidon Wave
+	SnakeSpit.DisplayName: Snake Spit
+	StompDebris.DisplayName: Stomp Debris
+	ThunderBolt.DisplayName: Thunder Bolt
+	ZeusLightning.DisplayName: Zeus Lightning
 }
