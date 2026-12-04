@@ -107,7 +107,7 @@ def make_images():
 
 
 # ---------------------------------------------------------------- page chrome
-NAV = [("index.html", "Home"), ("bosses.html", "Bosses"), ("world.html", "World"), ("gear.html", "Gear"), ("play.html", "Play")]
+NAV = [("index.html", "Home"), ("bosses.html", "Bosses"), ("world.html", "World"), ("gear.html", "Gear"), ("gallery.html", "Gallery"), ("play.html", "Play")]
 FAVICON = '<link rel="icon" href="favicon.svg" type="image/svg+xml">'
 
 
@@ -290,6 +290,18 @@ def gear_page(img, f):
 """
 
 
+def gallery_page(img, f):
+    shots = [("day", "Surface, day"), ("night", "Surface, night"), ("cave", "Cave"), ("desert", "Desert")]
+    figs = "".join(f'''<figure class="shot"><a href="shots/olympia-stage-{k}.png"><img src="shots/olympia-stage-{k}.png" width="1200" alt="Every Olympia sprite on a {t.lower()} backdrop: armour, enemies, bosses, items, tiles, projectiles and buffs, each labelled"></a><figcaption>{t}</figcaption></figure>''' for k, t in shots)
+    return f"""
+<section class="pagehead"><h1>Gallery</h1><p class="lede">Every sprite in the mod, drawn from the generated files on a Terraria-like backdrop: the armour on a mannequin, the enemies and bosses, all the items, the tiles, the projectiles and the buffs. Click a picture for the full-size image.</p></section>
+<section class="shots">
+{figs}
+</section>
+<p class="small">These are rendered by the mod's own sprite stage (<code>preview/stage.html</code>), not captured from the game. How the sprites look in the real client has not been checked.</p>
+"""
+
+
 def play_page(img, f):
     return f"""
 <section class="pagehead"><h1>Play</h1><p class="lede">Version {E(META['version'])} for tModLoader 1.4.4.</p></section>
@@ -310,12 +322,13 @@ def play_page(img, f):
       <tr><td>A new world generates; both structures are placed with all their chests ({f['chests']}/{f['chests']})</td><td class="ok">Verified</td></tr>
       <tr><td>Armour sheets match Terraria's own layout</td><td class="ok">Measured</td></tr>
       <tr><td>Armour and sprites render correctly in the game client</td><td class="todo">Not yet checked</td></tr>
-      <tr><td>44 custom sound effects: rendered and machine-checked (length, loudness, no clipping)</td><td class="ok">Measured</td></tr>
-      <tr><td>How the sounds sound in the game</td><td class="todo">Not yet listened to</td></tr>
+      <tr><td>86 sound files (44 sounds, repeated ones with 2 to 3 numbered variants): rendered and machine-checked (length, loudness, no clipping)</td><td class="ok">Measured</td></tr>
+      <tr><td>5 boss themes rendered and loaded by the real tModLoader</td><td class="ok">Verified (loads)</td></tr>
+      <tr><td>How the sounds and music sound in the game</td><td class="todo">Not yet listened to</td></tr>
       <tr><td>Boss balance, attack patterns, spawn rates, how the structures feel</td><td class="todo">Not yet played</td></tr>
     </tbody>
   </table>
-  <p>Not built yet: trophies, music, custom marble walls, worm bosses. The structures use vanilla wall types for now.</p>
+  <p>Not built yet: trophies, biome music, custom marble walls, worm bosses. The structures use vanilla wall types for now.</p>
 </section>
 """
 
@@ -325,6 +338,7 @@ PAGES = {
     "bosses": ("The Bosses", "Five bosses for Terraria: the Minotaur, Medusa, Zeus, Cerberus and the Hydra, with their stats, summons and bags.", bosses_page, "bosses.html"),
     "world": ("The World", "The Temple of Olympus on the surface and the Labyrinth of the Minotaur underground: blueprints, sizes and chests.", world_page, "world.html"),
     "gear": ("The Gear", "Weapons, the Hoplite armour set, accessories, potions, summons and materials in the Olympia Terraria mod.", gear_page, "gear.html"),
+    "gallery": ("Gallery", "Every sprite in the Olympia Terraria mod in context: armour, enemies, bosses, items, tiles, projectiles and buffs.", gallery_page, "gallery.html"),
     "play": ("Play", "Install Olympia in tModLoader and see exactly what has been verified.", play_page, "play.html"),
 }
 
