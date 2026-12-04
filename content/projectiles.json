@@ -83,10 +83,10 @@
   "id": "PoseidonWave",
   "name": "Wave",
   "hostile": false,
-  "sprite": "orb",
+  "sprite": "wave",
   "palette": "sea",
   "size": [
-   18,
+   22,
    18
   ],
   "dust": "Stone",

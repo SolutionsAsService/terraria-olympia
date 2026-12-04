@@ -4,7 +4,7 @@
     "name": "Bronze Bar",
     "tooltip": "A bar of hammered bronze.",
     "kind": "material",
-    "sprite": "bar",
+    "sprite": "ingot",
     "palette": "bronze",
     "size": [
       30,
@@ -201,7 +201,7 @@
     "name": "Laurel Wreath",
     "tooltip": "Increases damage by 6%\nIncreases critical strike chance by 7%",
     "kind": "accessory",
-    "sprite": "laurel",
+    "sprite": "wreath",
     "palette": "olive",
     "size": [
       34,
@@ -238,7 +238,7 @@
     "name": "Cloak of Olympus",
     "tooltip": "Increases damage by 14%\nIncreases maximum life by 80\nIncreases life regeneration",
     "kind": "accessory",
-    "sprite": "laurel",
+    "sprite": "cape",
     "palette": "storm",
     "size": [
       34,
@@ -443,7 +443,7 @@
     "tooltip": "{$CommonItemTooltip.RightClickToOpen}",
     "kind": "bag",
     "boss": "Minotaur",
-    "sprite": "bag",
+    "sprite": "sack",
     "palette": "wood",
     "accent": "bronze",
     "prehardmode": true,
@@ -469,7 +469,7 @@
     "tooltip": "{$CommonItemTooltip.RightClickToOpen}",
     "kind": "bag",
     "boss": "Medusa",
-    "sprite": "bag",
+    "sprite": "sack",
     "palette": "olive",
     "accent": "gold",
     "drops": [
@@ -494,7 +494,7 @@
     "tooltip": "{$CommonItemTooltip.RightClickToOpen}",
     "kind": "bag",
     "boss": "Zeus",
-    "sprite": "bag",
+    "sprite": "sack",
     "palette": "storm",
     "accent": "gold",
     "drops": [
@@ -522,7 +522,7 @@
     "name": "Cerberus Fang",
     "tooltip": "Taken from the hound at the gate.",
     "kind": "material",
-    "sprite": "shard",
+    "sprite": "fang",
     "palette": "blood",
     "size": [
       22,
@@ -637,8 +637,8 @@
     "name": "Chains of Hades",
     "tooltip": "Immune to knockback\nIncreases damage by 8%",
     "kind": "accessory",
-    "sprite": "charm",
-    "palette": "basalt",
+    "sprite": "chains",
+    "palette": "stone",
     "accent": "blood",
     "size": [
       30,
@@ -687,7 +687,7 @@
     "name": "Hydra Heart",
     "tooltip": "Greatly increases life regeneration",
     "kind": "accessory",
-    "sprite": "charm",
+    "sprite": "serpent_heart",
     "palette": "green",
     "accent": "gold",
     "size": [
@@ -706,7 +706,7 @@
     "tooltip": "{$CommonItemTooltip.RightClickToOpen}",
     "kind": "bag",
     "boss": "Cerberus",
-    "sprite": "bag",
+    "sprite": "sack",
     "palette": "basalt",
     "accent": "blood",
     "prehardmode": true,
@@ -732,7 +732,7 @@
     "tooltip": "{$CommonItemTooltip.RightClickToOpen}",
     "kind": "bag",
     "boss": "Hydra",
-    "sprite": "bag",
+    "sprite": "sack",
     "palette": "green",
     "accent": "gold",
     "drops": [

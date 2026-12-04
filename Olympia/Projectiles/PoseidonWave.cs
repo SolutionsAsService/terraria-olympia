@@ -11,7 +11,7 @@ namespace Olympia.Projectiles
     {
         public override void SetDefaults()
         {
-            Projectile.width = 18;
+            Projectile.width = 22;
             Projectile.height = 18;
             Projectile.friendly = true;
             Projectile.hostile = false;
