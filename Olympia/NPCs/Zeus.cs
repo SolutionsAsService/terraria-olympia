@@ -35,7 +35,7 @@ namespace Olympia.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.LunarBoss;
+            Music = MusicLoader.GetMusicSlot(Mod, "Music/olympia_zeus");
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

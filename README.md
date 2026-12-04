@@ -56,6 +56,9 @@ python3 tools/shadwtmod/tmod.py . gen | lint | check | preview
 * **Armour** (`content/armor.json`, drawn by the shared armour tool: Corinthian helm, muscle cuirass, kilt and greaves, in vanilla's hard-outline, three-band style) is built, packaged and loads on a server, and every equip sheet stays inside the measured vanilla envelope. How it looks on a player in the game client is **not yet checked**.
 * **Sounds** (`content/sounds.json`, 44 recipes rendered to `Olympia/Sounds/*.wav` by gdada's gdsfx; each creature, weapon and potion has its own instead of a vanilla reuse) pass machine checks (length, peak, loudness, no clipping, clean edges) and the mod packages with them. **Nobody has listened to them in the game yet**; a server plays no sound.
 * **Sprite stage:** `python3 tools/shadwtmod/tmod.py . preview` also writes `preview/stage.html`, a page that shows every sprite in context (mannequin in the armour, animated enemies, items on the ground) on several backdrops. Items that read as the wrong object (treasure bags, the chains, the Hydra heart, the fang, the ingot, the wreath, the cloak) were redrawn.
-* **Not built yet:** custom walls (the wall sheet layout cannot be measured from this install), boss trophies, music (gdada's `tools/music` needs numpy), custom walls, worm bosses. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
+* **Not built yet:** custom walls (the wall sheet layout cannot be measured from this install), boss trophies, biome music, worm bosses. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
 
 See [DESIGN.md](DESIGN.md).
+
+## Music
+Five boss themes (`content/music/olympia_*.json`, gdada `gdmusic` scores in Greek modes) are rendered to `Olympia/Music/*.wav` and set on the five bosses with `music_track`. The package builds and the server loads with them; nobody has listened to them in the game.

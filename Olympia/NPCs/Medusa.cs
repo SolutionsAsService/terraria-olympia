@@ -35,7 +35,7 @@ namespace Olympia.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.Boss4;
+            Music = MusicLoader.GetMusicSlot(Mod, "Music/olympia_medusa");
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

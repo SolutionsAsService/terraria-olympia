@@ -1,0 +1,377 @@
+[
+ {
+  "duration_s": 34.29,
+  "peak_dbfs": -4.54,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.000549,
+  "seam_ratio": 0.125,
+  "seam_level_db": [
+   -37.5,
+   -24.2
+  ],
+  "rms_db_min": -35.4,
+  "rms_db_max": -16.0,
+  "quiet_seconds": 0,
+  "id": "olympia_cerberus",
+  "info": {
+   "loop_s": 34.29,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 4.29,
+     "key": "A",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 4.29,
+     "end_s": 12.86,
+     "key": "A",
+     "mode": "phrygian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 12.86,
+     "end_s": 21.43,
+     "key": "A",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 21.43,
+     "end_s": 30.0,
+     "key": "A",
+     "mode": "phrygian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 30.0,
+     "end_s": 34.29,
+     "key": "A",
+     "mode": "phrygian"
+    }
+   ],
+   "notes": 401,
+   "wet_ratio": 0.091,
+   "gain_db": -4.9
+  },
+  "render_s": 17.8,
+  "files": {
+   "wav": 4388616
+  },
+  "summary": "### Three Heads at the Gate\n\nBoss theme in A phrygian at 112 bpm.\n\n- Key and mode: A phrygian; tempo 112 bpm; 4/4; length 0:34 (16 bars), loops seamlessly.\n- Instruments: bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 2 1 b7,, in note names): A3 A#3 A3 F#3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:04) A; bars 7-10 (0:12) B; bars 11-14 (0:21) A2; bars 15-16 (0:30) rest.\n- Main melody opening (a): A3 A#3 A3 F#3 A3 A#3 C4 A#3 A3 E4 ...\n"
+ },
+ {
+  "duration_s": 36.23,
+  "peak_dbfs": -5.09,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.000544,
+  "seam_ratio": 0.115,
+  "seam_level_db": [
+   -39.0,
+   -29.4
+  ],
+  "rms_db_min": -36.9,
+  "rms_db_max": -16.5,
+  "quiet_seconds": 0,
+  "id": "olympia_hydra",
+  "info": {
+   "loop_s": 36.23,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 4.53,
+     "key": "G",
+     "mode": "dorian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 4.53,
+     "end_s": 13.58,
+     "key": "G",
+     "mode": "dorian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 13.58,
+     "end_s": 22.64,
+     "key": "G",
+     "mode": "dorian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 22.64,
+     "end_s": 31.7,
+     "key": "G",
+     "mode": "dorian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 31.7,
+     "end_s": 36.23,
+     "key": "G",
+     "mode": "dorian"
+    }
+   ],
+   "notes": 404,
+   "wet_ratio": 0.051,
+   "gain_db": -6.6
+  },
+  "render_s": 14.7,
+  "files": {
+   "wav": 4637024
+  },
+  "summary": "### Nine Heads of Lerna\n\nBoss theme in G dorian at 106 bpm.\n\n- Key and mode: G dorian; tempo 106 bpm; 4/4; length 0:36 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 2 1 b7,, in note names): G3 A3 G3 E3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:04) A; bars 7-10 (0:13) B; bars 11-14 (0:22) A2; bars 15-16 (0:31) rest.\n- Main melody opening (a): G3 A3 G3 E3 G3 A3 Bb3 A3 G3 D4 ...\n"
+ },
+ {
+  "duration_s": 41.74,
+  "peak_dbfs": -4.61,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.002422,
+  "seam_ratio": 0.606,
+  "seam_level_db": [
+   -39.2,
+   -23.7
+  ],
+  "rms_db_min": -35.6,
+  "rms_db_max": -16.6,
+  "quiet_seconds": 0,
+  "id": "olympia_medusa",
+  "info": {
+   "loop_s": 41.74,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 5.22,
+     "key": "E",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 5.22,
+     "end_s": 15.65,
+     "key": "E",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 15.65,
+     "end_s": 26.09,
+     "key": "E",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 26.09,
+     "end_s": 36.52,
+     "key": "E",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 36.52,
+     "end_s": 41.74,
+     "key": "E",
+     "mode": "harmonic_minor"
+    }
+   ],
+   "notes": 402,
+   "wet_ratio": 0.052,
+   "gain_db": -5.9
+  },
+  "render_s": 16.8,
+  "files": {
+   "wav": 5342652
+  },
+  "summary": "### Gaze of Stone\n\nBoss theme in E harmonic minor at 92 bpm.\n\n- Key and mode: E harmonic_minor; tempo 92 bpm; 4/4; length 0:41 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 2 1 b7,, in note names): E4 F#4 E4 D4.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:05) A; bars 7-10 (0:15) B; bars 11-14 (0:26) A2; bars 15-16 (0:36) rest.\n- Main melody opening (a): E4 F#4 E4 D4 E4 F#4 G4 F#4 E4 B4 ...\n"
+ },
+ {
+  "duration_s": 38.4,
+  "peak_dbfs": -4.21,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.000818,
+  "seam_ratio": 0.161,
+  "seam_level_db": [
+   -27.0,
+   -28.6
+  ],
+  "rms_db_min": -36.0,
+  "rms_db_max": -16.2,
+  "quiet_seconds": 0,
+  "id": "olympia_minotaur",
+  "info": {
+   "loop_s": 38.4,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 4.8,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 4.8,
+     "end_s": 14.4,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 14.4,
+     "end_s": 24.0,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 24.0,
+     "end_s": 33.6,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 33.6,
+     "end_s": 38.4,
+     "key": "D",
+     "mode": "phrygian"
+    }
+   ],
+   "notes": 400,
+   "wet_ratio": 0.059,
+   "gain_db": -5.2
+  },
+  "render_s": 13.5,
+  "files": {
+   "wav": 4915244
+  },
+  "summary": "### Labyrinth of the Bull\n\nBoss theme in D phrygian at 100 bpm.\n\n- Key and mode: D phrygian; tempo 100 bpm; 4/4; length 0:38 (16 bars), loops seamlessly.\n- Instruments: wflute, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 2 1 b7,, in note names): D4 Eb4 D4 B3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:04) A; bars 7-10 (0:14) B; bars 11-14 (0:24) A2; bars 15-16 (0:33) rest.\n- Main melody opening (a): D4 Eb4 D4 B3 D4 Eb4 F4 Eb4 D4 A4 ...\n"
+ },
+ {
+  "duration_s": 32.0,
+  "peak_dbfs": -4.23,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.000926,
+  "seam_ratio": 0.199,
+  "seam_level_db": [
+   -27.8,
+   -24.2
+  ],
+  "rms_db_min": -35.6,
+  "rms_db_max": -16.4,
+  "quiet_seconds": 0,
+  "id": "olympia_zeus",
+  "info": {
+   "loop_s": 32.0,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 4.0,
+     "key": "C",
+     "mode": "lydian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 4.0,
+     "end_s": 12.0,
+     "key": "C",
+     "mode": "lydian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 12.0,
+     "end_s": 20.0,
+     "key": "C",
+     "mode": "lydian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 20.0,
+     "end_s": 28.0,
+     "key": "C",
+     "mode": "lydian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 28.0,
+     "end_s": 32.0,
+     "key": "C",
+     "mode": "lydian"
+    }
+   ],
+   "notes": 400,
+   "wet_ratio": 0.077,
+   "gain_db": -5.4
+  },
+  "render_s": 7.3,
+  "files": {
+   "wav": 4096044
+  },
+  "summary": "### Thunder on Olympus\n\nBoss theme in C lydian at 120 bpm.\n\n- Key and mode: C lydian; tempo 120 bpm; 4/4; length 0:32 (16 bars), loops seamlessly.\n- Instruments: wflute, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 2 1 b7,, in note names): C4 D4 C4 A#3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:04) A; bars 7-10 (0:12) B; bars 11-14 (0:20) A2; bars 15-16 (0:28) rest.\n- Main melody opening (a): C4 D4 C4 A#3 C4 D4 E4 D4 C4 G4 ...\n"
+ }
+]
