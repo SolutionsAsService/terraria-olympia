@@ -23,7 +23,7 @@ namespace Olympia.Items
             Item.useAnimation = 18;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6.0f;
-            Item.UseSound = SoundID.Item43;
+            Item.UseSound = new SoundStyle("Olympia/Sounds/thunderbolt");
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.ThunderBolt>();
             Item.shootSpeed = 18.0f;

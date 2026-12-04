@@ -1,8 +1,6 @@
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Olympia.Items
@@ -12,10 +10,10 @@ namespace Olympia.Items
     {
         public override void SetDefaults()
         {
-            Item.width = 26;
-            Item.height = 26;
-            Item.rare = ItemRarityID.Green;
+            Item.width = 28;
+            Item.height = 28;
             Item.value = 20000;
+            Item.rare = ItemRarityID.Green;
             Item.defense = 4;
         }
 
@@ -26,14 +24,14 @@ namespace Olympia.Items
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            return head.type == ModContent.ItemType<Items.HoplitesHelm>() && body.type == ModContent.ItemType<Items.HoplitesCuirass>() && legs.type == ModContent.ItemType<Items.HoplitesGreaves>();
+            return head.type == ModContent.ItemType<HoplitesHelm>() && body.type == ModContent.ItemType<HoplitesCuirass>() && legs.type == ModContent.ItemType<HoplitesGreaves>();
         }
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "+4 defense, +8% damage. Hold the line.";
-            player.GetDamage(DamageClass.Generic) += 0.08f;
+            player.setBonus = Language.GetTextValue("Mods.Olympia.SetBonus.HopliteArmor");
             player.statDefense += 4;
+            player.GetDamage(DamageClass.Generic) += 0.08f;
         }
 
         public override void AddRecipes()

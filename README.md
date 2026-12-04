@@ -53,7 +53,8 @@ python3 tools/shadwtmod/tmod.py . gen | lint | check | preview
   CI runs the boot test in the `real-build` job.
 * **Not yet played.** Boss balance, attack patterns, spawn rates and how the structures feel are untested; no one has fought a boss here. The maze is a perfect maze and the temple is flood-filled from its entrance in `lint`, so every room is reachable on paper.
 * **Sprites** are generated pixel art. The 2026-11-24 redraw was graded C+ by the owner; a gdada Polish pass on 2026-12-03 rebuilt the five bosses (shaped torsos, jointed arms ending in hands, faces, props, back-light) and back-lit the five enemies. Items, tiles, projectiles and buffs are still the earlier pass, and the owner has not graded the new bosses: see `GDADA-LOG.md`, `preview/bosses.png`, `preview/grade-sheet.png`.
-* **Armour** is built, packaged and loads on a server; whether it renders correctly on the player in the game client is **not yet checked**.
-* **Not built yet:** trophies, music, custom walls, worm bosses. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
+* **Armour** (`content/armor.json`, drawn by the shared armour tool: Corinthian helm, muscle cuirass, kilt and greaves, in vanilla's hard-outline, three-band style) is built, packaged and loads on a server, and every equip sheet stays inside the measured vanilla envelope. How it looks on a player in the game client is **not yet checked**.
+* **Sounds** (`content/sounds.json`, 44 recipes rendered to `Olympia/Sounds/*.wav` by gdada's gdsfx; each creature, weapon and potion has its own instead of a vanilla reuse) pass machine checks (length, peak, loudness, no clipping, clean edges) and the mod packages with them. **Nobody has listened to them in the game yet**; a server plays no sound.
+* **Not built yet:** trophies, music (gdada's `tools/music` could do it), custom walls, worm bosses. Wall names for the structures (`GrayBrick`, `SandstoneBrick`) are safe vanilla choices, not marble walls.
 
 See [DESIGN.md](DESIGN.md).

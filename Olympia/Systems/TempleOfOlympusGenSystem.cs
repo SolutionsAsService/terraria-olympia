@@ -195,8 +195,7 @@ namespace Olympia.Systems
             for (int i = 0; i < ChestCells.Length; i++)
             {
                 int cx = bestX + ChestCells[i][0];
-                int cy = top + ChestCells[i][1] + 1;
-                // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so it was rejecting every chest (found by the PLACED log: chests=0/N).
+                int cy = top + ChestCells[i][1] + 1;   // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so every chest was rejected (the PLACED log showed chests=0/N)
                 int index = WorldGen.PlaceChest(cx, cy, (ushort)TileID.Containers, false, 1);
                 if (index < 0)
                 {
@@ -222,8 +221,8 @@ namespace Olympia.Systems
                     break;
                 }
             }
-            Systems.OlympiaWorld.TempleOfOlympusArea = new Rectangle(bestX, top, W, H);
             ModContent.GetInstance<OlympiaMod>().Logger.Info("PLACED TempleOfOlympus x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);
+            Systems.OlympiaWorld.TempleOfOlympusArea = new Rectangle(bestX, top, W, H);
         }
     }
 }

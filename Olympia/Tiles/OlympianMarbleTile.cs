@@ -16,7 +16,7 @@ namespace Olympia.Tiles
             Main.tileBlockLight[Type] = true;
             AddMapEntry(new Color(232, 230, 238));
             DustType = DustID.Stone;
-            HitSound = SoundID.Tink;
+            HitSound = new SoundStyle("Olympia/Sounds/chisel_tink");
             MineResist = 2.0f;
             MinPick = 0;
         }

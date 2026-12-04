@@ -22,6 +22,6 @@
   {
     "label": "items",
     "value": 36,
-    "how": "content/items.json minus tile items"
+    "how": "content/items.json minus tile items, plus the armour pieces in content/armor.json"
   }
 ]

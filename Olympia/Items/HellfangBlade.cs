@@ -21,7 +21,7 @@ namespace Olympia.Items
             Item.useAnimation = 15;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 5.0f;
-            Item.UseSound = SoundID.Item1;
+            Item.UseSound = new SoundStyle("Olympia/Sounds/swing_hellfang");
             Item.autoReuse = true;
         }
 

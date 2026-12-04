@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "shadwtmod"))
 import tmod  # noqa: E402
-from tlib import structs  # noqa: E402
+from tlib import armor as armor_, structs  # noqa: E402
 
 SITE = ROOT / "site"
 DOMAIN = "https://terraria-olympia.shadw.app"
@@ -29,6 +29,11 @@ def load(name):
 
 
 ITEMS = {i["id"]: i for i in load("items.json")}
+ARMOR_SETS = load("armor.json")
+for _s in ARMOR_SETS:                                  # armour comes from content/armor.json: one record per piece, shaped like an item
+    for _slot, _p in _s["pieces"].items():
+        ITEMS[_p["id"]] = {"id": _p["id"], "name": _p["name"], "tooltip": _p.get("tooltip", ""), "kind": "armor", "slot": _slot, "defense": _p["defense"],
+                           "style": _p["style"], "set": {"text": _s.get("set_bonus", "")}, "palette": armor_.palette(_s.get("colors"))}
 NPCS = {n["id"]: n for n in load("npcs.json")}
 STRUCTS = load("structures.json")
 TILES = load("tiles.json")
@@ -89,7 +94,8 @@ def make_images():
     for it in ITEMS.values():
         if it["kind"] == "tile":
             continue
-        img[it["id"]] = png(tmod.item_sprite(it), f"item-{it['id'].lower()}.png")
+        cv = armor_.icon(it["slot"], it["style"], it["palette"]) if it["kind"] == "armor" else tmod.item_sprite(it)
+        img[it["id"]] = png(cv, f"item-{it['id'].lower()}.png")
     for t in TILES:
         img["tile-" + t["id"]] = png(tmod.tile_canvas(t), f"tile-{t['id'].lower()}.png")
     for st in STRUCTS:
@@ -304,6 +310,8 @@ def play_page(img, f):
       <tr><td>A new world generates; both structures are placed with all their chests ({f['chests']}/{f['chests']})</td><td class="ok">Verified</td></tr>
       <tr><td>Armour sheets match Terraria's own layout</td><td class="ok">Measured</td></tr>
       <tr><td>Armour and sprites render correctly in the game client</td><td class="todo">Not yet checked</td></tr>
+      <tr><td>44 custom sound effects: rendered and machine-checked (length, loudness, no clipping)</td><td class="ok">Measured</td></tr>
+      <tr><td>How the sounds sound in the game</td><td class="todo">Not yet listened to</td></tr>
       <tr><td>Boss balance, attack patterns, spawn rates, how the structures feel</td><td class="todo">Not yet played</td></tr>
     </tbody>
   </table>
@@ -329,7 +337,7 @@ def compute():
         "enemies": fig("enemies", len(ENEMIES), "count of content/npcs.json entries without boss"),
         "structures": fig("structures", len(STRUCTS), "count of content/structures.json"),
         "chests": fig("chests", chests, "sum of len(structs.build(st)['chests'])"),
-        "items": fig("items", len([i for i in ITEMS.values() if i["kind"] != "tile"]), "content/items.json minus tile items"),
+        "items": fig("items", len([i for i in ITEMS.values() if i["kind"] != "tile"]), "content/items.json minus tile items, plus the armour pieces in content/armor.json"),
         "tml": tml,
     }
 

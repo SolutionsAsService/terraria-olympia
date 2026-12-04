@@ -98,7 +98,7 @@ sts = json.loads((ROOT / "content/structures.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "tools/shadwtmod"))
 from tlib import structs  # noqa: E402
 truth = {"bosses": sum(1 for n in npcs if n.get("boss")), "enemies": sum(1 for n in npcs if not n.get("boss")), "structures": len(sts),
-         "chests": sum(len(structs.build(s)["chests"]) for s in sts), "items": sum(1 for i in items if i["kind"] != "tile")}
+         "chests": sum(len(structs.build(s)["chests"]) for s in sts), "items": sum(1 for i in items if i["kind"] != "tile") + sum(len(a["pieces"]) for a in json.loads((ROOT / "content/armor.json").read_text(encoding="utf-8")))}
 for f in json.loads((SITE / "figures.json").read_text()):
     if truth.get(f["label"]) != f["value"]:
         err(f"figure {f['label']}: site says {f['value']}, data says {truth.get(f['label'])}")

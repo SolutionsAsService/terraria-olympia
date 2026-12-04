@@ -1,6 +1,21 @@
 Mods: {
 	Olympia: {
 		Items: {
+			HoplitesHelm: {
+				DisplayName: Hoplite's Helm
+				Tooltip: 6% increased damage
+			}
+
+			HoplitesCuirass: {
+				DisplayName: Hoplite's Cuirass
+				Tooltip: Increases maximum life by 20
+			}
+
+			HoplitesGreaves: {
+				DisplayName: Hoplite's Greaves
+				Tooltip: Increases movement speed by 10%
+			}
+
 			BronzeBar: {
 				DisplayName: Bronze Bar
 				Tooltip: A bar of hammered bronze.
@@ -215,21 +230,6 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			HoplitesHelm: {
-				DisplayName: Hoplite's Helm
-				Tooltip: 6% increased damage
-			}
-
-			HoplitesCuirass: {
-				DisplayName: Hoplite's Cuirass
-				Tooltip: Increases maximum life by 20
-			}
-
-			HoplitesGreaves: {
-				DisplayName: Hoplite's Greaves
-				Tooltip: Increases movement speed by 10%
-			}
-
 			OlympianMarble: {
 				DisplayName: Olympian Marble
 				Tooltip: ""
@@ -288,6 +288,8 @@ Mods: {
 				Description: Run faster and strike truer
 			}
 		}
+
+		SetBonus.HopliteArmor: +4 defense, +8% damage. Hold the line.
 	}
 }
 

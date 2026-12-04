@@ -25,8 +25,8 @@ namespace Olympia.NPCs
             NPC.damage = 36;
             NPC.defense = 10;
             NPC.lifeMax = 3600;
-            NPC.HitSound = SoundID.NPCHit54;
-            NPC.DeathSound = SoundID.NPCDeath6;
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/minotaur_hit");
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/minotaur_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
             NPC.aiStyle = -1;
@@ -98,7 +98,7 @@ namespace Olympia.NPCs
                     else if (timer == 30f)
                     {
                         NPC.velocity.X = dir * 13.0f * (enraged ? 1.25f : 1f);
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/minotaur_roar"), NPC.Center);
                     }
                     else if (timer > 30f && NPC.collideX && NPC.velocity.Y == 0f)
                     {
@@ -133,7 +133,7 @@ namespace Olympia.NPCs
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<Projectiles.StompDebris>(), 24, 0f, Main.myPlayer);
                             }
                         }
-                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
                         ToHover();
                     }
                     break;
@@ -148,7 +148,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.GorgonSnake>());
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/stomp"), NPC.Center);
                     }
                     if (timer > 70f)
                     {

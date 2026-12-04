@@ -24,7 +24,7 @@ namespace Olympia.Items
             Item.useAnimation = 17;
             Item.useTime = 17;
             Item.useStyle = ItemUseStyleID.DrinkLiquid;
-            Item.UseSound = SoundID.Item3;
+            Item.UseSound = new SoundStyle("Olympia/Sounds/gulp_nectar");
             Item.consumable = true;
             Item.buffType = ModContent.BuffType<Buffs.OlympianBlessing>();
             Item.buffTime = 28800;

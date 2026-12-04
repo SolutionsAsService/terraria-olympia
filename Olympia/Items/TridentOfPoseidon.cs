@@ -23,7 +23,7 @@ namespace Olympia.Items
             Item.useAnimation = 22;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 5.0f;
-            Item.UseSound = SoundID.Item43;
+            Item.UseSound = new SoundStyle("Olympia/Sounds/trident_surge");
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.PoseidonWave>();
             Item.shootSpeed = 13.0f;

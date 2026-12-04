@@ -21,8 +21,8 @@ namespace Olympia.NPCs
             NPC.damage = 26;
             NPC.defense = 6;
             NPC.lifeMax = 90;
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/snake_hit");
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/snake_death");
             NPC.knockBackResist = 0.5f;
             NPC.value = 160.0f;
             NPC.aiStyle = NPCAIStyleID.Fighter;

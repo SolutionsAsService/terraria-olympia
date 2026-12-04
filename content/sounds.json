@@ -1,0 +1,402 @@
+{
+  "sounds": [
+    {
+      "id": "swing_bronze",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.35,
+      "ring": 0.6
+    },
+    {
+      "id": "swing_labrys",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.85,
+      "ring": 0.3
+    },
+    {
+      "id": "swing_hellfang",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.5,
+      "ring": 0.3,
+      "heat": 0.8
+    },
+    {
+      "id": "bow_twang",
+      "recipe": "twang",
+      "seed": 1
+    },
+    {
+      "id": "bow_lernaean",
+      "recipe": "twang",
+      "seed": 1,
+      "pitch": 110,
+      "decay": 0.998
+    },
+    {
+      "id": "thunderbolt",
+      "recipe": "zap",
+      "seed": 1,
+      "boom": 0.6
+    },
+    {
+      "id": "trident_surge",
+      "recipe": "water",
+      "seed": 1,
+      "length": 0.8
+    },
+    {
+      "id": "gulp",
+      "recipe": "gulp",
+      "seed": 1
+    },
+    {
+      "id": "gulp_nectar",
+      "recipe": "gulp",
+      "seed": 1,
+      "count": 4
+    },
+    {
+      "id": "horn_labyrinth",
+      "recipe": "horn",
+      "seed": 1,
+      "notes": [
+        98,
+        131
+      ]
+    },
+    {
+      "id": "zeus_offering",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 70,
+      "length": 0.9
+    },
+    {
+      "id": "cerberus_summon",
+      "recipe": "howl",
+      "seed": 1,
+      "f0": 170,
+      "voices": 3,
+      "length": 1.1
+    },
+    {
+      "id": "hydra_summon",
+      "recipe": "hiss",
+      "seed": 1,
+      "wet": 0.8,
+      "length": 0.9
+    },
+    {
+      "id": "gorgon_summon",
+      "recipe": "hiss",
+      "seed": 1,
+      "rasp": 0.7,
+      "length": 0.9
+    },
+    {
+      "id": "hit_flesh",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.5
+    },
+    {
+      "id": "death_grunt",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 130
+    },
+    {
+      "id": "satyr_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.3
+    },
+    {
+      "id": "satyr_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 185,
+      "size": 0.8,
+      "length": 0.55
+    },
+    {
+      "id": "cyclops_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.9
+    },
+    {
+      "id": "cyclops_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 68,
+      "size": 1.3,
+      "length": 0.9
+    },
+    {
+      "id": "snake_hit",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 0.25,
+      "rasp": 0
+    },
+    {
+      "id": "snake_death",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 0.5,
+      "wet": 0.6
+    },
+    {
+      "id": "bird_hit",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.22
+    },
+    {
+      "id": "bird_death",
+      "recipe": "screech",
+      "seed": 1,
+      "pitch": 1500,
+      "length": 0.5
+    },
+    {
+      "id": "minotaur_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.95
+    },
+    {
+      "id": "minotaur_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 55,
+      "size": 1.5,
+      "length": 1.1
+    },
+    {
+      "id": "minotaur_roar",
+      "recipe": "roar",
+      "seed": 1,
+      "f0": 70,
+      "size": 1.3,
+      "length": 1.1
+    },
+    {
+      "id": "medusa_hit",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 0.3,
+      "rasp": 0.3
+    },
+    {
+      "id": "medusa_death",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 1.0,
+      "rasp": 0.8,
+      "wet": 0.3
+    },
+    {
+      "id": "medusa_hiss",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 1.0,
+      "rasp": 0.6
+    },
+    {
+      "id": "cerberus_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 95,
+      "length": 0.25,
+      "size": 1.2
+    },
+    {
+      "id": "cerberus_death",
+      "recipe": "howl",
+      "seed": 1,
+      "f0": 150,
+      "voices": 2,
+      "length": 1.1
+    },
+    {
+      "id": "cerberus_howl",
+      "recipe": "howl",
+      "seed": 1
+    },
+    {
+      "id": "hydra_hit",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 0.3,
+      "wet": 0.5
+    },
+    {
+      "id": "hydra_death",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 1.2,
+      "rasp": 0.5,
+      "wet": 0.9
+    },
+    {
+      "id": "hydra_hiss",
+      "recipe": "hiss",
+      "seed": 1,
+      "length": 0.9,
+      "rasp": 0.5,
+      "wet": 0.4
+    },
+    {
+      "id": "zeus_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.3
+    },
+    {
+      "id": "zeus_death",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 50,
+      "length": 1.1
+    },
+    {
+      "id": "zeus_voice",
+      "recipe": "boom",
+      "seed": 1
+    },
+    {
+      "id": "zeus_bolt",
+      "recipe": "zap",
+      "seed": 1,
+      "boom": 0.4
+    },
+    {
+      "id": "stomp",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 1.0
+    },
+    {
+      "id": "fire_burst",
+      "recipe": "burst",
+      "seed": 1,
+      "length": 0.8,
+      "heat": 1.2
+    },
+    {
+      "id": "magic_cast",
+      "recipe": "chime",
+      "seed": 1,
+      "pitch": 520,
+      "notes": 3
+    },
+    {
+      "id": "chisel_tink",
+      "recipe": "tink",
+      "seed": 1
+    }
+  ],
+  "map": {
+    "default": {
+      "SoundID.Tink": "chisel_tink",
+      "SoundID.Item8": "magic_cast",
+      "SoundID.Item20": "fire_burst",
+      "SoundID.Item14": "fire_burst",
+      "SoundID.NPCHit1": "hit_flesh",
+      "SoundID.NPCDeath1": "death_grunt"
+    },
+    "BronzeXiphos": {
+      "SoundID.Item1": "swing_bronze"
+    },
+    "Labrys": {
+      "SoundID.Item1": "swing_labrys"
+    },
+    "HellfangBlade": {
+      "SoundID.Item1": "swing_hellfang"
+    },
+    "BowOfArtemis": {
+      "SoundID.Item5": "bow_twang"
+    },
+    "LernaeanBow": {
+      "SoundID.Item5": "bow_lernaean"
+    },
+    "ThunderboltOfZeus": {
+      "SoundID.Item43": "thunderbolt"
+    },
+    "TridentOfPoseidon": {
+      "SoundID.Item43": "trident_surge"
+    },
+    "Ambrosia": {
+      "SoundID.Item3": "gulp"
+    },
+    "WineOfDionysus": {
+      "SoundID.Item3": "gulp"
+    },
+    "NectarOfTheGods": {
+      "SoundID.Item3": "gulp_nectar"
+    },
+    "HornOfTheLabyrinth": {
+      "SoundID.Roar": "horn_labyrinth"
+    },
+    "OfferingToZeus": {
+      "SoundID.Roar": "zeus_offering"
+    },
+    "HoneyCakeOfCerberus": {
+      "SoundID.Roar": "cerberus_summon"
+    },
+    "LernaeanLure": {
+      "SoundID.Roar": "hydra_summon"
+    },
+    "MirrorOfPerseus": {
+      "SoundID.Roar": "gorgon_summon"
+    },
+    "Satyr": {
+      "SoundID.NPCHit1": "satyr_hit",
+      "SoundID.NPCDeath1": "satyr_death"
+    },
+    "Cyclops": {
+      "SoundID.NPCHit1": "cyclops_hit",
+      "SoundID.NPCDeath1": "cyclops_death"
+    },
+    "GorgonSnake": {
+      "SoundID.NPCHit1": "snake_hit",
+      "SoundID.NPCDeath1": "snake_death"
+    },
+    "StymphalianBird": {
+      "SoundID.NPCHit1": "bird_hit",
+      "SoundID.NPCDeath1": "bird_death"
+    },
+    "Minotaur": {
+      "SoundID.NPCHit54": "minotaur_hit",
+      "SoundID.NPCDeath6": "minotaur_death",
+      "SoundID.Roar": "minotaur_roar",
+      "SoundID.Item8": "stomp"
+    },
+    "Medusa": {
+      "SoundID.NPCHit54": "medusa_hit",
+      "SoundID.NPCDeath6": "medusa_death",
+      "SoundID.Roar": "medusa_hiss"
+    },
+    "Cerberus": {
+      "SoundID.NPCHit54": "cerberus_hit",
+      "SoundID.NPCDeath6": "cerberus_death",
+      "SoundID.Roar": "cerberus_howl"
+    },
+    "Hydra": {
+      "SoundID.NPCHit54": "hydra_hit",
+      "SoundID.NPCDeath6": "hydra_death",
+      "SoundID.Roar": "hydra_hiss"
+    },
+    "Zeus": {
+      "SoundID.NPCHit54": "zeus_hit",
+      "SoundID.NPCDeath6": "zeus_death",
+      "SoundID.Roar": "zeus_voice",
+      "SoundID.Item20": "zeus_bolt",
+      "SoundID.Item8": "zeus_bolt"
+    }
+  }
+}

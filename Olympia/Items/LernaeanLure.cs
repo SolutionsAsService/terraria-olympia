@@ -37,7 +37,7 @@ namespace Olympia.Items
         {
             if (player.whoAmI == Main.myPlayer)
             {
-                SoundEngine.PlaySound(SoundID.Roar, player.position);
+                SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/hydra_summon"), player.position);
                 int type = ModContent.NPCType<NPCs.Hydra>();
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {

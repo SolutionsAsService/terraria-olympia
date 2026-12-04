@@ -25,8 +25,8 @@ namespace Olympia.NPCs
             NPC.damage = 58;
             NPC.defense = 18;
             NPC.lifeMax = 8800;
-            NPC.HitSound = SoundID.NPCHit54;
-            NPC.DeathSound = SoundID.NPCDeath6;
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/hydra_hit");
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/hydra_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 12);
             NPC.aiStyle = -1;
@@ -99,7 +99,7 @@ namespace Olympia.NPCs
                     else if (timer == 30f)
                     {
                         NPC.velocity = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 14.0f * (enraged ? 1.25f : 1f);
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/hydra_hiss"), NPC.Center);
                     }
                     else if (timer > 56f)
                     {
@@ -125,7 +125,7 @@ namespace Olympia.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 9.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.SnakeSpit>(), 38, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(SoundID.Item20, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
                     }
                     if (timer > 52f)
                     {
@@ -143,7 +143,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.GorgonSnake>());
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -162,7 +162,7 @@ namespace Olympia.NPCs
                             Vector2 at = new Vector2(target.Center.X + (i - n / 2f) * 80.0f + Main.rand.Next(-20, 21), target.Center.Y - 520f);
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), at, new Vector2(0f, 12.0f), ModContent.ProjectileType<Projectiles.SnakeSpit>(), 34, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, target.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), target.Center);
                     }
                     if (timer > 118f)
                     {

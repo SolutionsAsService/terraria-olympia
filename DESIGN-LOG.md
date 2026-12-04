@@ -51,3 +51,6 @@ MAYA: KEEP (survived Debord's "is it a brochure": the tiles carry computed figur
 - Not done and logged: in-game screenshots; the site has not been deployed (the owner ships).
 
 Open items: replace blueprint images with in-game screenshots once a real client run exists; grade from the owner.
+
+## Update 2026-12-03
+Gear page now reads the armour set from `content/armor.json` (icons drawn by the shared armour tool); the items figure counts those pieces too (`tools/check_site.py` checks it). Re-measured: `python3 tools/check_site.py` passes.

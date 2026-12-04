@@ -51,6 +51,12 @@ def recipe_block(spec, cls):
 """
 
 
+def _hj(v):
+    """An Hjson string value. tModLoader's Hjson reader crashes on an empty ''' string, and a value that ends in an apostrophe or holds ''' cannot sit in a multiline string, so those are JSON-quoted."""
+    v = str(v)
+    return json.dumps(v, ensure_ascii=False) if v == "" or v.endswith("'") or "'''" in v else "'''" + v + "'''"
+
+
 def item_cs(spec):
     cls, kind = spec["id"], spec["kind"]
     body, extra_using = [], ""
@@ -798,7 +804,7 @@ namespace Khemet.Systems
                 }}
                 for (int y = ground; y < ground + 3; y++)
                 {{
-                    WorldGen.PlaceTile(x, y, TileID.Sandstone, true, true);
+                    WorldGen.PlaceTile(x, y, TileID.{spec.get('foundation', 'Sandstone')}, true, true);
                 }}
             }}
             // place the blueprint
@@ -891,21 +897,13 @@ namespace Khemet
 """
 
 
-def hjv(v):
-    """One hjson value. tModLoader's hjson parser crashes on an empty ''''''' multiline string, and a value that ends in an apostrophe or holds ''' cannot sit in one; quote those (2026-12-03, found by loading the mod in a real tModLoader server)."""
-    v = str(v)
-    if v == "" or v.endswith("'") or "'''" in v:
-        return json.dumps(v, ensure_ascii=False)
-    return f"'''{v}'''"
-
-
 def hjson(spec_items, tiles, npcs, projs):
     def block(title, entries):
         out = [f"\t\t{title}: {{"]
         for cls, vals in entries:
             out.append(f"\t\t\t{cls}: {{")
             for k, v in vals.items():
-                out.append(f"\t\t\t\t{k}: {hjv(v)}")
+                out.append(f"\t\t\t\t{k}: {_hj(v)}")
             out.append("\t\t\t}")
         out.append("\t\t}")
         return "\n".join(out)
@@ -929,6 +927,8 @@ _projectile_cs_v1 = projectile_cs
 
 def _accessory_lines(fx):
     out = []
+    if "defense" in fx:
+        out.append(f"player.statDefense += {fx['defense']};")
     if "life" in fx:
         out.append(f"player.statLifeMax2 += {fx['life']};")
     if "mana" in fx:
@@ -947,8 +947,6 @@ def _accessory_lines(fx):
         out.append(f"player.GetCritChance(DamageClass.Generic) += {fx['crit']};")
     if "minions" in fx:
         out.append(f"player.maxMinions += {fx['minions']};")
-    if "defense" in fx:
-        out.append(f"player.statDefense += {fx['defense']};")
     if fx.get("no_fall"):
         out.append("player.noFallDmg = true;")
     if fx.get("no_knockback"):
@@ -1015,41 +1013,12 @@ def item_cs(spec):
             Item.buffType = ModContent.BuffType<Buffs.{spec['buff']}>();
             Item.buffTime = {int(spec.get('seconds', 300)) * 60};
         }}"""
-    elif kind == "armor":
-        slot = spec["slot"]
-        inner = "\n            ".join(_accessory_lines(spec.get("effects", {}))) or "// no effect"
-        sset = spec["set"]
-        h_, b_, l_ = (item_ref("mod:" + p) for p in sset["pieces"])
-        sfx = "\n            ".join(_accessory_lines(sset.get("effects", {})))
-        body = f"""        public override void SetDefaults()
-        {{
-{common}
-            Item.defense = {spec['defense']};
-        }}
-
-        public override void UpdateEquip(Player player)
-        {{
-            {inner}
-        }}
-
-        public override bool IsArmorSet(Item head, Item body, Item legs)
-        {{
-            return head.type == {h_} && body.type == {b_} && legs.type == {l_};
-        }}
-
-        public override void UpdateArmorSet(Player player)
-        {{
-            player.setBonus = "{sset['text']}";
-            {sfx}
-        }}"""
     if body is None:
         return _item_cs_v1(spec)
-    equip = {"head": "Head", "body": "Body", "legs": "Legs"}[spec["slot"]] if kind == "armor" else None
-    attr = f"    [AutoloadEquip(EquipType.{equip})]\n" if equip else ""
     return f"""{HEAD}
 namespace Khemet.Items
 {{
-{attr}    public class {cls} : ModItem
+    public class {cls} : ModItem
     {{
 {body}
 {recipe_block(spec, cls)}    }}
@@ -1721,7 +1690,7 @@ def structure_gen_cs(spec, bp, others=()):
                 }}
                 for (int y = groundLine; y < groundLine + 3; y++)
                 {{
-                    WorldGen.PlaceTile(x, y, TileID.Sandstone, true, true);
+                    WorldGen.PlaceTile(x, y, TileID.{spec.get('foundation', 'Sandstone')}, true, true);
                 }}
             }}"""
     if site == "underground":
@@ -1870,8 +1839,7 @@ namespace Khemet.Systems
             for (int i = 0; i < ChestCells.Length; i++)
             {{
                 int cx = bestX + ChestCells[i][0];
-                int cy = top + ChestCells[i][1] + 1;
-                // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so it was rejecting every chest (found by the PLACED log: chests=0/N).
+                int cy = top + ChestCells[i][1] + 1;   // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so every chest was rejected (the PLACED log showed chests=0/N)
                 int index = WorldGen.PlaceChest(cx, cy, (ushort)TileID.Containers, false, 1);
                 if (index < 0)
                 {{
@@ -1884,9 +1852,9 @@ namespace Khemet.Systems
                 {{
 {cases}
                 }}
-            }}{shaft}
+            }}
+            ModContent.GetInstance<KhemetMod>().Logger.Info("PLACED {sid} x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);{shaft}
             Systems.KhemetWorld.{sid}Area = new Rectangle(bestX, top, W, H);
-            ModContent.GetInstance<KhemetMod>().Logger.Info("PLACED {sid} x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);
         }}
     }}
 }}
@@ -1901,7 +1869,7 @@ def hjson(spec_items, tiles, npcs, projs, buffs=()):
     if buffs:
         lines_ = ["\t\tBuffs: {"]
         for b in buffs:
-            lines_ += [f"\t\t\t{b['id']}: {{", f"\t\t\t\tDisplayName: {hjv(b['name'])}", f"\t\t\t\tDescription: {hjv(b.get('description', ''))}", "\t\t\t}"]
+            lines_ += [f"\t\t\t{b['id']}: {{", f"\t\t\t\tDisplayName: {_hj(b['name'])}", f"\t\t\t\tDescription: {_hj(b.get('description', ''))}", "\t\t\t}"]
         lines_.append("\t\t}")
         text = text.replace("\n\t}\n}\n", "\n" + "\n".join(lines_) + "\n\t}\n}\n")
     return text
