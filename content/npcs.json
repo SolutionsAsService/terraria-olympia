@@ -266,7 +266,81 @@
                 "max": 14
             }
         ],
-        "music_track": "olympia_medusa"
+        "music_track": "olympia_medusa",
+        "parts": [
+            {
+                "id": "MedusaViperLeft",
+                "name": "Gorgon Viper",
+                "sprite": "part:viper_head",
+                "size": [
+                    52,
+                    42
+                ],
+                "life": 500,
+                "damage": 36,
+                "defense": 6,
+                "anchor": [
+                    -40,
+                    -62
+                ],
+                "rest": [
+                    -115,
+                    -120
+                ],
+                "sway": [
+                    18,
+                    14
+                ],
+                "speed": 0.06,
+                "phase": 0.0,
+                "neck": "neck:viper_neck",
+                "neck_step": 9,
+                "wound": 0.04,
+                "shoot": {
+                    "projectile": "SnakeSpit",
+                    "speed": 8,
+                    "damage": 26,
+                    "interval": 120,
+                    "offset": 0
+                }
+            },
+            {
+                "id": "MedusaViperRight",
+                "name": "Gorgon Viper",
+                "sprite": "part:viper_head",
+                "size": [
+                    52,
+                    42
+                ],
+                "life": 500,
+                "damage": 36,
+                "defense": 6,
+                "anchor": [
+                    40,
+                    -62
+                ],
+                "rest": [
+                    115,
+                    -120
+                ],
+                "sway": [
+                    18,
+                    14
+                ],
+                "speed": 0.06,
+                "phase": 3.0,
+                "neck": "neck:viper_neck",
+                "neck_step": 9,
+                "wound": 0.04,
+                "shoot": {
+                    "projectile": "SnakeSpit",
+                    "speed": 8,
+                    "damage": 26,
+                    "interval": 120,
+                    "offset": 60
+                }
+            }
+        ]
     },
     {
         "id": "Zeus",
@@ -397,10 +471,10 @@
         "id": "Hydra",
         "name": "The Hydra",
         "boss": true,
-        "sprite": "boss:hydra",
+        "sprite": "boss:hydra_body",
         "size": [
-            250,
-            284
+            210,
+            170
         ],
         "life": 8800,
         "damage": 58,
@@ -454,6 +528,116 @@
                 "max": 18
             }
         ],
-        "music_track": "olympia_hydra"
+        "music_track": "olympia_hydra",
+        "parts": [
+            {
+                "id": "HydraHeadLeft",
+                "name": "Hydra Head",
+                "sprite": "part:hydra_head",
+                "size": [
+                    84,
+                    68
+                ],
+                "life": 1200,
+                "damage": 44,
+                "defense": 12,
+                "anchor": [
+                    -58,
+                    -27
+                ],
+                "rest": [
+                    -125,
+                    -135
+                ],
+                "sway": [
+                    16,
+                    12
+                ],
+                "speed": 0.045,
+                "phase": 0.0,
+                "neck": "neck:hydra_neck",
+                "neck_step": 12,
+                "wound": 0.06,
+                "shoot": {
+                    "projectile": "SnakeSpit",
+                    "speed": 9,
+                    "damage": 30,
+                    "interval": 150,
+                    "offset": 0
+                }
+            },
+            {
+                "id": "HydraHeadMid",
+                "name": "Hydra Head",
+                "sprite": "part:hydra_head_c",
+                "size": [
+                    104,
+                    84
+                ],
+                "life": 1800,
+                "damage": 52,
+                "defense": 12,
+                "anchor": [
+                    0,
+                    -45
+                ],
+                "rest": [
+                    0,
+                    -175
+                ],
+                "sway": [
+                    16,
+                    12
+                ],
+                "speed": 0.045,
+                "phase": 2.1,
+                "neck": "neck:hydra_neck",
+                "neck_step": 12,
+                "wound": 0.06,
+                "shoot": {
+                    "projectile": "SnakeSpit",
+                    "speed": 9,
+                    "damage": 30,
+                    "interval": 150,
+                    "offset": 50
+                }
+            },
+            {
+                "id": "HydraHeadRight",
+                "name": "Hydra Head",
+                "sprite": "part:hydra_head",
+                "size": [
+                    84,
+                    68
+                ],
+                "life": 1200,
+                "damage": 44,
+                "defense": 12,
+                "anchor": [
+                    58,
+                    -27
+                ],
+                "rest": [
+                    125,
+                    -135
+                ],
+                "sway": [
+                    16,
+                    12
+                ],
+                "speed": 0.045,
+                "phase": 4.2,
+                "neck": "neck:hydra_neck",
+                "neck_step": 12,
+                "wound": 0.06,
+                "shoot": {
+                    "projectile": "SnakeSpit",
+                    "speed": 9,
+                    "damage": 30,
+                    "interval": 150,
+                    "offset": 100
+                }
+            }
+        ]
     }
 ]

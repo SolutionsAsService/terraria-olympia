@@ -75,7 +75,7 @@ def make_og(img_fns):
     c.rect(0, 296, 599, 299, (226, 178, 74, 255))
     x = 18
     for b in BOSSES:
-        spr = tmod.BOSS_FNS[b["sprite"].split(":")[1]](0, *b["size"])
+        spr = tmod.boss_assembled(b, 0)[0]
         c.paste(spr, x, 290 - spr.h)
         x += spr.w - 6
     art.label(c, "OLYMPIA", 18, 14, (243, 234, 214, 255), 6)
@@ -87,7 +87,7 @@ def make_images():
     img = {}
     for n in BOSSES:
         kind = n["sprite"].split(":")[1]
-        img[n["id"]] = png(tmod.BOSS_FNS[kind](0, *n["size"]), f"boss-{n['id'].lower()}.png")
+        img[n["id"]] = png(tmod.boss_assembled(n, 0)[0], f"boss-{n['id'].lower()}.png")
     for n in ENEMIES:
         fn, _ = tmod.ENEMY_FRAMES[n["sprite"]]
         img[n["id"]] = png(fn(0), f"enemy-{n['id'].lower()}.png")

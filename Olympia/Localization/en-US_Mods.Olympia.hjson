@@ -262,6 +262,11 @@ Mods: {
 			Zeus.DisplayName: Zeus, King of the Gods
 			Cerberus.DisplayName: Cerberus
 			Hydra.DisplayName: The Hydra
+			MedusaViperLeft.DisplayName: Gorgon Viper
+			MedusaViperRight.DisplayName: Gorgon Viper
+			HydraHeadLeft.DisplayName: Hydra Head
+			HydraHeadMid.DisplayName: Hydra Head
+			HydraHeadRight.DisplayName: Hydra Head
 		}
 
 		Projectiles: {
@@ -518,7 +523,12 @@ NPCs: {
 	GorgonSnake.DisplayName: Gorgon Snake
 	Hoplite.DisplayName: Hoplite
 	Hydra.DisplayName: Hydra
+	HydraHeadLeft.DisplayName: Hydra Head Left
+	HydraHeadMid.DisplayName: Hydra Head Mid
+	HydraHeadRight.DisplayName: Hydra Head Right
 	Medusa.DisplayName: Medusa
+	MedusaViperLeft.DisplayName: Medusa Viper Left
+	MedusaViperRight.DisplayName: Medusa Viper Right
 	Minotaur.DisplayName: Minotaur
 	Satyr.DisplayName: Satyr
 	StymphalianBird.DisplayName: Stymphalian Bird

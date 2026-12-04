@@ -20,8 +20,8 @@ namespace Olympia.NPCs
 
         public override void SetDefaults()
         {
-            NPC.width = 250;
-            NPC.height = 284;
+            NPC.width = 210;
+            NPC.height = 170;
             NPC.damage = 58;
             NPC.defense = 18;
             NPC.lifeMax = 8800;
@@ -52,8 +52,42 @@ namespace Olympia.NPCs
             hoverTimer = 0;
         }
 
+        private int partTimer;
+
+        /// <summary>Spawn the boss's parts on the first ticks, and grow back any that were killed, every 15 seconds.</summary>
+        private void PartsTick()
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+            partTimer++;
+            if (partTimer != 2 && partTimer % 900 != 0)
+            {
+                return;
+            }
+            int[] types = new int[] { ModContent.NPCType<HydraHeadLeft>(), ModContent.NPCType<HydraHeadMid>(), ModContent.NPCType<HydraHeadRight>() };
+            foreach (int pt in types)
+            {
+                bool found = false;
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC n = Main.npc[i];
+                    if (n.active && n.type == pt && (int)n.ai[0] == NPC.whoAmI)
+                    {
+                        found = true;
+                    }
+                }
+                if (!found)
+                {
+                    NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, pt, 0, NPC.whoAmI);
+                }
+            }
+        }
+
         public override void AI()
         {
+            PartsTick();
             NPC.TargetClosest(true);
             Player target = Main.player[NPC.target];
             if (!target.active || target.dead)
