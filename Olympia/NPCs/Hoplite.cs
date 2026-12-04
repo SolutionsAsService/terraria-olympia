@@ -21,8 +21,8 @@ namespace Olympia.NPCs
             NPC.damage = 24;
             NPC.defense = 8;
             NPC.lifeMax = 80;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/hit_flesh");
-            NPC.DeathSound = new SoundStyle("Olympia/Sounds/death_grunt");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/hit_flesh", 3) { Volume = 0.9f, MaxInstances = 4 };
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/death_grunt", 2) { MaxInstances = 3 };
             NPC.knockBackResist = 0.4f;
             NPC.value = 150.0f;
             NPC.aiStyle = NPCAIStyleID.Fighter;

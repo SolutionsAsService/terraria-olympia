@@ -25,8 +25,8 @@ namespace Olympia.NPCs
             NPC.damage = 36;
             NPC.defense = 10;
             NPC.lifeMax = 3600;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/minotaur_hit");
-            NPC.DeathSound = new SoundStyle("Olympia/Sounds/minotaur_death");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/minotaur_hit", 3) { Volume = 0.9f, MaxInstances = 4 };
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/minotaur_death", 2) { MaxInstances = 3 };
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
             NPC.aiStyle = -1;
@@ -133,7 +133,7 @@ namespace Olympia.NPCs
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<Projectiles.StompDebris>(), 24, 0f, Main.myPlayer);
                             }
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst", 3) { MaxInstances = 3 }, NPC.Center);
                         ToHover();
                     }
                     break;
@@ -148,7 +148,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.GorgonSnake>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/stomp"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/stomp", 3) { Volume = 0.9f, MaxInstances = 4 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {

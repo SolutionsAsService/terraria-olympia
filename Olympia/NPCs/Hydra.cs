@@ -25,7 +25,7 @@ namespace Olympia.NPCs
             NPC.damage = 58;
             NPC.defense = 18;
             NPC.lifeMax = 8800;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/hydra_hit");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/hydra_hit", 2) { MaxInstances = 3 };
             NPC.DeathSound = new SoundStyle("Olympia/Sounds/hydra_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 12);
@@ -125,7 +125,7 @@ namespace Olympia.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 9.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.SnakeSpit>(), 38, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst", 3) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 52f)
                     {
@@ -143,7 +143,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.GorgonSnake>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast", 3) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -162,7 +162,7 @@ namespace Olympia.NPCs
                             Vector2 at = new Vector2(target.Center.X + (i - n / 2f) * 80.0f + Main.rand.Next(-20, 21), target.Center.Y - 520f);
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), at, new Vector2(0f, 12.0f), ModContent.ProjectileType<Projectiles.SnakeSpit>(), 34, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), target.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast", 3) { MaxInstances = 3 }, target.Center);
                     }
                     if (timer > 118f)
                     {

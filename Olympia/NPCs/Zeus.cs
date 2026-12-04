@@ -25,7 +25,7 @@ namespace Olympia.NPCs
             NPC.damage = 120;
             NPC.defense = 34;
             NPC.lifeMax = 46000;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/zeus_hit");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/zeus_hit", 3) { Volume = 0.9f, MaxInstances = 4 };
             NPC.DeathSound = new SoundStyle("Olympia/Sounds/zeus_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 30);
@@ -125,7 +125,7 @@ namespace Olympia.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 15.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.ZeusLightning>(), 88, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt", 2) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 52f)
                     {
@@ -143,7 +143,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.StymphalianBird>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt", 2) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -162,7 +162,7 @@ namespace Olympia.NPCs
                             Vector2 at = new Vector2(target.Center.X + (i - n / 2f) * 90.0f + Main.rand.Next(-20, 21), target.Center.Y - 520f);
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), at, new Vector2(0f, 14.0f), ModContent.ProjectileType<Projectiles.ZeusLightning>(), 92, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt"), target.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/zeus_bolt", 2) { MaxInstances = 3 }, target.Center);
                     }
                     if (timer > 124f)
                     {

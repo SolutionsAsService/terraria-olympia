@@ -22,7 +22,7 @@ namespace Olympia.Items
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 3.5f;
-            Item.UseSound = new SoundStyle("Olympia/Sounds/bow_twang");
+            Item.UseSound = new SoundStyle("Olympia/Sounds/bow_twang", 3) { MaxInstances = 4 };
             Item.autoReuse = true;
             Item.shoot = ProjectileID.WoodenArrowFriendly;
             Item.shootSpeed = 16.0f;

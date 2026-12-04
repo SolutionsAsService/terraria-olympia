@@ -21,7 +21,7 @@ namespace Olympia.Items
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 9.0f;
-            Item.UseSound = new SoundStyle("Olympia/Sounds/swing_labrys");
+            Item.UseSound = new SoundStyle("Olympia/Sounds/swing_labrys", 3) { MaxInstances = 4 };
             Item.autoReuse = true;
         }
 

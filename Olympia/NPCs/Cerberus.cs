@@ -25,7 +25,7 @@ namespace Olympia.NPCs
             NPC.damage = 44;
             NPC.defense = 14;
             NPC.lifeMax = 5200;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/cerberus_hit");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/cerberus_hit", 2) { MaxInstances = 3 };
             NPC.DeathSound = new SoundStyle("Olympia/Sounds/cerberus_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 8);
@@ -133,7 +133,7 @@ namespace Olympia.NPCs
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<Projectiles.StompDebris>(), 30, 0f, Main.myPlayer);
                             }
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst", 3) { MaxInstances = 3 }, NPC.Center);
                         ToHover();
                     }
                     break;
@@ -148,7 +148,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.Hoplite>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast", 3) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {

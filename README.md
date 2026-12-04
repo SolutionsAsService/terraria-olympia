@@ -62,3 +62,6 @@ See [DESIGN.md](DESIGN.md).
 
 ## Music
 Five boss themes (`content/music/olympia_*.json`, gdada `gdmusic` scores in Greek modes) are rendered to `Olympia/Music/*.wav` and set on the five bosses with `music_track`. The package builds and the server loads with them; nobody has listened to them in the game.
+
+## Sound variants
+Repeated sounds (swings, bow shots, hits, casts) have 2 to 3 numbered variants each (`swing_bronze1..3`, loaded as one `SoundStyle(path, 3)`) with a `MaxInstances` cap; 86 wav files in all. The real tModLoader build and server load accept them. They have not been listened to in the game.

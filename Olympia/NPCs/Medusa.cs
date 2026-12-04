@@ -25,7 +25,7 @@ namespace Olympia.NPCs
             NPC.damage = 72;
             NPC.defense = 22;
             NPC.lifeMax = 12000;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/medusa_hit");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/medusa_hit", 2) { MaxInstances = 3 };
             NPC.DeathSound = new SoundStyle("Olympia/Sounds/medusa_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 15);
@@ -125,7 +125,7 @@ namespace Olympia.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 10.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.SnakeSpit>(), 46, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/fire_burst", 3) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 58f)
                     {
@@ -143,7 +143,7 @@ namespace Olympia.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.GorgonSnake>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Olympia/Sounds/magic_cast", 3) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {

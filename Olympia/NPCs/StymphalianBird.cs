@@ -21,8 +21,8 @@ namespace Olympia.NPCs
             NPC.damage = 22;
             NPC.defense = 3;
             NPC.lifeMax = 30;
-            NPC.HitSound = new SoundStyle("Olympia/Sounds/bird_hit");
-            NPC.DeathSound = new SoundStyle("Olympia/Sounds/bird_death");
+            NPC.HitSound = new SoundStyle("Olympia/Sounds/bird_hit", 2) { MaxInstances = 3 };
+            NPC.DeathSound = new SoundStyle("Olympia/Sounds/bird_death", 2) { MaxInstances = 3 };
             NPC.knockBackResist = 0.8f;
             NPC.value = 60.0f;
             NPC.aiStyle = NPCAIStyleID.Bat;
