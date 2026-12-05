@@ -10,7 +10,7 @@ using Terraria.WorldBuilding;
 
 namespace Olympia.Systems
 {
-    /// <summary>Adds ColossusOfRhodes to world generation (site: surface) and stocks its chests by role. The layout is ColossusOfRhodesBlueprint.</summary>
+    /// <summary>Adds ColossusOfRhodes to world generation (site: coast) and stocks its chests by role. The layout is ColossusOfRhodesBlueprint.</summary>
     public class ColossusOfRhodesGenSystem : ModSystem
     {
         private static readonly int[][] ChestCells = new int[][]
@@ -104,7 +104,20 @@ namespace Olympia.Systems
                 {
                     continue;
                 }
-                double score = ground / (double)count * 100.0 - (maxY - minY) * 3.0 - sand * 4.0;
+                int waterDist = 200;
+                for (int wx = x0 - 90; wx < x0 + W + 90; wx += 3)
+                {
+                    if (wx < 10 || wx >= Main.maxTilesX - 10)
+                    {
+                        continue;
+                    }
+                    int sy = SurfaceY(wx);
+                    if (sy > 1 && Main.tile[wx, sy - 1].LiquidAmount > 0)
+                    {
+                        waterDist = Math.Min(waterDist, wx < x0 ? x0 - wx : (wx >= x0 + W ? wx - (x0 + W) : 0));
+                    }
+                }
+                double score = (waterDist == 0 ? -500.0 : 100.0 - waterDist) - (maxY - minY) * 3.0;
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -140,8 +153,8 @@ namespace Olympia.Systems
             }
             Dictionary<char, int> tiles = new Dictionary<char, int>();
             tiles['B'] = ModContent.TileType<Tiles.OlympianMarbleTile>();
+            tiles['G'] = ModContent.TileType<Tiles.VerdigrisBronzeTile>();
             tiles['H'] = ModContent.TileType<Tiles.MeanderBrickTile>();
-            tiles['G'] = ModContent.TileType<Tiles.BronzePlateTile>();
             tiles['L'] = ModContent.TileType<Tiles.BlackMarbleTile>();
             for (int r = 0; r < H; r++)
             {

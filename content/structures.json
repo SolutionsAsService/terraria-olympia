@@ -129,12 +129,12 @@
     {
         "id": "ColossusOfRhodes",
         "kind": "colossus",
-        "site": "surface",
+        "site": "coast",
         "width": 41,
         "tile_map": {
             "B": "OlympianMarble",
+            "G": "VerdigrisBronze",
             "H": "MeanderBrick",
-            "G": "BronzePlate",
             "L": "BlackMarble"
         },
         "wall": "GrayBrick",

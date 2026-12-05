@@ -1,0 +1,56 @@
+== items (33 sprites)
+  BronzeBar              30x20  area   330  fill  84%  gaps    0  colours  15  nearest GorgonScale            222 
+  GorgonScale            24x26  area   364  fill  76%  gaps    0  colours  12  nearest HydraScale               0 NEAR-TWIN
+  LightningFragment      22x26  area   238  fill  71%  gaps    0  colours  13  nearest CerberusFang           124 
+  AmbrosiaFlower         26x30  area   392  fill  65%  gaps   13  colours  15  nearest LernaeanLure             0 NEAR-TWIN
+  BronzeXiphos           44x44  area   502  fill  29%  gaps    0  colours  19  nearest HellfangBlade            0 NEAR-TWIN
+  Labrys                 44x44  area   685  fill  38%  gaps    0  colours  19  nearest BronzeXiphos           451 
+  BowOfArtemis           36x44  area   410  fill  41%  gaps  236  colours  22  nearest LernaeanBow              0 NEAR-TWIN
+  TridentOfPoseidon      40x44  area   491  fill  37%  gaps   32  colours  22  nearest ThunderboltOfZeus      453 
+  ThunderboltOfZeus      36x44  area   386  fill  41%  gaps    0  colours  23  nearest CerberusFang           286 
+  AegisShield            36x36  area   904  fill  78%  gaps    0  colours  14  nearest MinotaurBag            236 
+  WingedSandals          36x30  area   605  fill  56%  gaps    0  colours  15  nearest BronzeBar              289 
+  LaurelWreath           34x30  area   412  fill  46%  gaps    0  colours  16  nearest ChainsOfHades          382 
+  GorgonsEye             30x38  area   676  fill  61%  gaps    0  colours  16  nearest MirrorOfPerseus          0 NEAR-TWIN
+  CloakOfOlympus         34x30  area   756  fill  88%  gaps    0  colours  15  nearest MinotaurBag            248 
+  Ambrosia               22x30  area   348  fill  69%  gaps    0  colours  14  nearest NectarOfTheGods          0 NEAR-TWIN
+  NectarOfTheGods        22x30  area   348  fill  69%  gaps    0  colours  16  nearest Ambrosia                 0 NEAR-TWIN
+  WineOfDionysus         22x30  area   348  fill  69%  gaps    0  colours  16  nearest Ambrosia                 0 NEAR-TWIN
+  HornOfTheLabyrinth     36x34  area   355  fill  34%  gaps    0  colours  16  nearest BronzeXiphos           325 
+  MirrorOfPerseus        30x38  area   676  fill  61%  gaps    0  colours  16  nearest GorgonsEye               0 NEAR-TWIN
+  OfferingToZeus         30x36  area   712  fill  85%  gaps    0  colours  13  nearest MinotaurBag            192 
+  MinotaurBag            30x32  area   672  fill  77%  gaps    0  colours  16  nearest MedusaBag                0 NEAR-TWIN
+  MedusaBag              30x32  area   672  fill  77%  gaps    0  colours  15  nearest MinotaurBag              0 NEAR-TWIN
+  ZeusBag                30x32  area   672  fill  77%  gaps    0  colours  15  nearest MinotaurBag              0 NEAR-TWIN
+  CerberusFang           22x28  area   282  fill  68%  gaps    0  colours  13  nearest LightningFragment      124 
+  HydraScale             24x26  area   364  fill  76%  gaps    0  colours  12  nearest GorgonScale              0 NEAR-TWIN
+  HoneyCakeOfCerberus    30x36  area   452  fill  60%  gaps    0  colours  15  nearest AmbrosiaFlower         170 
+  LernaeanLure           26x30  area   392  fill  65%  gaps   13  colours  16  nearest AmbrosiaFlower           0 NEAR-TWIN
+  HellfangBlade          44x44  area   502  fill  29%  gaps    0  colours  18  nearest BronzeXiphos             0 NEAR-TWIN
+  ChainsOfHades          30x30  area   402  fill  55%  gaps   61  colours  15  nearest Ambrosia               208 
+  LernaeanBow            36x44  area   410  fill  41%  gaps  236  colours  23  nearest BowOfArtemis             0 NEAR-TWIN
+  HydraHeart             30x30  area   434  fill  67%  gaps    0  colours  16  nearest GorgonScale            152 
+  CerberusBag            30x32  area   672  fill  77%  gaps    0  colours  14  nearest MinotaurBag              0 NEAR-TWIN
+  HydraBag               30x32  area   672  fill  77%  gaps    0  colours  14  nearest MinotaurBag              0 NEAR-TWIN
+  near twins: 18 of 33
+== tiles (5 sprites)
+  OlympianMarble         16x16  area   256  fill 100%  gaps    0  colours   3  nearest BlackMarble              0 NEAR-TWIN
+  BlackMarble            16x16  area   256  fill 100%  gaps    0  colours   3  nearest OlympianMarble           0 NEAR-TWIN
+  MeanderBrick           16x16  area   256  fill 100%  gaps    0  colours   6  nearest OlympianMarble           0 NEAR-TWIN
+  BronzePlate            16x16  area   256  fill 100%  gaps    0  colours   4  nearest OlympianMarble           0 NEAR-TWIN
+  VerdigrisBronze        16x16  area   256  fill 100%  gaps    0  colours   5  nearest OlympianMarble           0 NEAR-TWIN
+  near twins: 5 of 5
+== enemies (5 sprites)
+  Hoplite                36x52  area  1244  fill  70%  gaps    1  colours  33  nearest Satyr                  457 
+  Satyr                  36x52  area   933  fill  58%  gaps   11  colours  31  nearest Hoplite                457 
+  Cyclops                40x56  area  1699  fill  76%  gaps    8  colours  35  nearest Hoplite                685 
+  StymphalianBird        34x28  area   353  fill  49%  gaps    0  colours  23  nearest GorgonSnake            612 
+  GorgonSnake            34x48  area   489  fill  56%  gaps    0  colours  26  nearest Satyr                  518 
+  near twins: 0 of 5
+== bosses (5 sprites)
+  Minotaur               190x216  area 21175  fill  59%  gaps    4  colours  56  nearest Medusa               11120 
+  Medusa                 180x230  area 23353  fill  63%  gaps  787  colours  56  nearest Minotaur             11120 
+  Zeus                   240x270  area 52871  fill  82%  gaps 1838  colours  55  nearest Medusa               31406 
+  Cerberus               264x184  area 22511  fill  55%  gaps 1136  colours  56  nearest Hydra                14458 
+  Hydra                  210x170  area 17789  fill  62%  gaps    0  colours  28  nearest Cerberus             14458 
+  near twins: 0 of 5

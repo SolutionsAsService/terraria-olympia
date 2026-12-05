@@ -249,6 +249,11 @@ Mods: {
 				DisplayName: Bronze Plate
 				Tooltip: ""
 			}
+
+			VerdigrisBronze: {
+				DisplayName: Verdigris Bronze
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -498,6 +503,11 @@ Items: {
 
 	TridentOfPoseidon: {
 		DisplayName: Trident Of Poseidon
+		Tooltip: ""
+	}
+
+	VerdigrisBronze: {
+		DisplayName: Verdigris Bronze
 		Tooltip: ""
 	}
 
