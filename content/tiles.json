@@ -88,7 +88,7 @@
         "id": "VerdigrisBronze",
         "name": "Verdigris Bronze",
         "tooltip": "Bronze gone green with sea air, as on the great statue.",
-        "pattern": "brick",
+        "pattern": "n:auto",
         "palette": "turquoise",
         "map_color": "#3f9a8a",
         "dust": "Copper",
@@ -102,6 +102,30 @@
                 [
                     "vanilla:StoneBlock",
                     2
+                ]
+            ],
+            "station": "vanilla:WorkBenches",
+            "count": 4
+        }
+    },
+    {
+        "id": "WhitewashedStone",
+        "name": "Whitewashed Stone",
+        "tooltip": "Lime-washed island stone, bright against the sea.",
+        "pattern": "n:auto",
+        "palette": "bone",
+        "map_color": "#e8e8e0",
+        "dust": "Stone",
+        "resist": 1,
+        "recipe": {
+            "ingredients": [
+                [
+                    "vanilla:StoneBlock",
+                    3
+                ],
+                [
+                    "vanilla:Gel",
+                    1
                 ]
             ],
             "station": "vanilla:WorkBenches",

@@ -33,13 +33,14 @@
   CerberusBag            30x32  area   672  fill  77%  gaps    0  colours  14  nearest MinotaurBag              0 NEAR-TWIN
   HydraBag               30x32  area   672  fill  77%  gaps    0  colours  14  nearest MinotaurBag              0 NEAR-TWIN
   near twins: 18 of 33
-== tiles (5 sprites)
+== tiles (6 sprites)
   OlympianMarble         16x16  area   256  fill 100%  gaps    0  colours   3  nearest BlackMarble              0 NEAR-TWIN
   BlackMarble            16x16  area   256  fill 100%  gaps    0  colours   3  nearest OlympianMarble           0 NEAR-TWIN
   MeanderBrick           16x16  area   256  fill 100%  gaps    0  colours   6  nearest OlympianMarble           0 NEAR-TWIN
   BronzePlate            16x16  area   256  fill 100%  gaps    0  colours   4  nearest OlympianMarble           0 NEAR-TWIN
-  VerdigrisBronze        16x16  area   256  fill 100%  gaps    0  colours   5  nearest OlympianMarble           0 NEAR-TWIN
-  near twins: 5 of 5
+  VerdigrisBronze        16x16  area   256  fill 100%  gaps    0  colours   9  nearest OlympianMarble           0 NEAR-TWIN
+  WhitewashedStone       16x16  area   256  fill 100%  gaps    0  colours   5  nearest OlympianMarble           0 NEAR-TWIN
+  near twins: 6 of 6
 == enemies (5 sprites)
   Hoplite                36x52  area  1244  fill  70%  gaps    1  colours  33  nearest Satyr                  457 
   Satyr                  36x52  area   933  fill  58%  gaps   11  colours  31  nearest Hoplite                457 

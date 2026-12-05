@@ -18,6 +18,9 @@ namespace Olympia.Systems
         public static Rectangle LabyrinthOfTheMinotaurArea;
         public static Rectangle ColossusOfRhodesArea;
         public static Rectangle OracleShrineArea;
+        public static Rectangle PharosLighthouseArea;
+        public static Rectangle MarbleArchArea;
+        public static Rectangle CryptOfHadesArea;
 
         public static bool InArea(Player player, Rectangle area)
         {
@@ -35,6 +38,9 @@ namespace Olympia.Systems
             LabyrinthOfTheMinotaurArea = Rectangle.Empty;
             ColossusOfRhodesArea = Rectangle.Empty;
             OracleShrineArea = Rectangle.Empty;
+            PharosLighthouseArea = Rectangle.Empty;
+            MarbleArchArea = Rectangle.Empty;
+            CryptOfHadesArea = Rectangle.Empty;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -60,6 +66,18 @@ namespace Olympia.Systems
             tag["OracleShrineY"] = OracleShrineArea.Y;
             tag["OracleShrineW"] = OracleShrineArea.Width;
             tag["OracleShrineH"] = OracleShrineArea.Height;
+            tag["PharosLighthouseX"] = PharosLighthouseArea.X;
+            tag["PharosLighthouseY"] = PharosLighthouseArea.Y;
+            tag["PharosLighthouseW"] = PharosLighthouseArea.Width;
+            tag["PharosLighthouseH"] = PharosLighthouseArea.Height;
+            tag["MarbleArchX"] = MarbleArchArea.X;
+            tag["MarbleArchY"] = MarbleArchArea.Y;
+            tag["MarbleArchW"] = MarbleArchArea.Width;
+            tag["MarbleArchH"] = MarbleArchArea.Height;
+            tag["CryptOfHadesX"] = CryptOfHadesArea.X;
+            tag["CryptOfHadesY"] = CryptOfHadesArea.Y;
+            tag["CryptOfHadesW"] = CryptOfHadesArea.Width;
+            tag["CryptOfHadesH"] = CryptOfHadesArea.Height;
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -73,6 +91,9 @@ namespace Olympia.Systems
             LabyrinthOfTheMinotaurArea = new Rectangle(tag.GetInt("LabyrinthOfTheMinotaurX"), tag.GetInt("LabyrinthOfTheMinotaurY"), tag.GetInt("LabyrinthOfTheMinotaurW"), tag.GetInt("LabyrinthOfTheMinotaurH"));
             ColossusOfRhodesArea = new Rectangle(tag.GetInt("ColossusOfRhodesX"), tag.GetInt("ColossusOfRhodesY"), tag.GetInt("ColossusOfRhodesW"), tag.GetInt("ColossusOfRhodesH"));
             OracleShrineArea = new Rectangle(tag.GetInt("OracleShrineX"), tag.GetInt("OracleShrineY"), tag.GetInt("OracleShrineW"), tag.GetInt("OracleShrineH"));
+            PharosLighthouseArea = new Rectangle(tag.GetInt("PharosLighthouseX"), tag.GetInt("PharosLighthouseY"), tag.GetInt("PharosLighthouseW"), tag.GetInt("PharosLighthouseH"));
+            MarbleArchArea = new Rectangle(tag.GetInt("MarbleArchX"), tag.GetInt("MarbleArchY"), tag.GetInt("MarbleArchW"), tag.GetInt("MarbleArchH"));
+            CryptOfHadesArea = new Rectangle(tag.GetInt("CryptOfHadesX"), tag.GetInt("CryptOfHadesY"), tag.GetInt("CryptOfHadesW"), tag.GetInt("CryptOfHadesH"));
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -98,6 +119,18 @@ namespace Olympia.Systems
             writer.Write(OracleShrineArea.Y);
             writer.Write(OracleShrineArea.Width);
             writer.Write(OracleShrineArea.Height);
+            writer.Write(PharosLighthouseArea.X);
+            writer.Write(PharosLighthouseArea.Y);
+            writer.Write(PharosLighthouseArea.Width);
+            writer.Write(PharosLighthouseArea.Height);
+            writer.Write(MarbleArchArea.X);
+            writer.Write(MarbleArchArea.Y);
+            writer.Write(MarbleArchArea.Width);
+            writer.Write(MarbleArchArea.Height);
+            writer.Write(CryptOfHadesArea.X);
+            writer.Write(CryptOfHadesArea.Y);
+            writer.Write(CryptOfHadesArea.Width);
+            writer.Write(CryptOfHadesArea.Height);
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -111,6 +144,9 @@ namespace Olympia.Systems
             LabyrinthOfTheMinotaurArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             ColossusOfRhodesArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             OracleShrineArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            PharosLighthouseArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            MarbleArchArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            CryptOfHadesArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
         }
     }
 }

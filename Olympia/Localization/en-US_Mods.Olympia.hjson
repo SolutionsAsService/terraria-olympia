@@ -254,6 +254,11 @@ Mods: {
 				DisplayName: Verdigris Bronze
 				Tooltip: ""
 			}
+
+			WhitewashedStone: {
+				DisplayName: Whitewashed Stone
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -508,6 +513,11 @@ Items: {
 
 	VerdigrisBronze: {
 		DisplayName: Verdigris Bronze
+		Tooltip: ""
+	}
+
+	WhitewashedStone: {
+		DisplayName: Whitewashed Stone
 		Tooltip: ""
 	}
 

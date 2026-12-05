@@ -250,5 +250,150 @@
                 }
             ]
         }
+    },
+    {
+        "id": "PharosLighthouse",
+        "kind": "watchtower",
+        "site": "coast",
+        "width": 21,
+        "tile_map": {
+            "B": "WhitewashedStone",
+            "G": "BronzePlate",
+            "H": "MeanderBrick",
+            "L": "VerdigrisBronze"
+        },
+        "wall": "GrayBrick",
+        "column_wall": "GrayBrick",
+        "chest_loot": {
+            "top": [
+                {
+                    "item": "vanilla:GoldCoin",
+                    "min": 3,
+                    "max": 8
+                },
+                {
+                    "item": "mod:Ambrosia",
+                    "min": 1,
+                    "max": 2,
+                    "chance": 0.5
+                },
+                {
+                    "item": "mod:WingedSandals",
+                    "min": 1,
+                    "max": 1,
+                    "chance": 0.12
+                }
+            ],
+            "base": [
+                {
+                    "item": "mod:BronzeBar",
+                    "min": 3,
+                    "max": 8
+                },
+                {
+                    "item": "vanilla:GoldCoin",
+                    "min": 1,
+                    "max": 3
+                }
+            ]
+        }
+    },
+    {
+        "id": "MarbleArch",
+        "kind": "gate",
+        "site": "surface",
+        "width": 45,
+        "tile_map": {
+            "B": "OlympianMarble",
+            "H": "MeanderBrick",
+            "G": "BronzePlate",
+            "L": "BlackMarble"
+        },
+        "wall": "GrayBrick",
+        "column_wall": "GrayBrick",
+        "chest_loot": {
+            "gate": [
+                {
+                    "item": "vanilla:GoldCoin",
+                    "min": 3,
+                    "max": 8
+                },
+                {
+                    "item": "mod:BronzeBar",
+                    "min": 3,
+                    "max": 7
+                },
+                {
+                    "item": "mod:LaurelWreath",
+                    "min": 1,
+                    "max": 1,
+                    "chance": 0.2
+                }
+            ]
+        }
+    },
+    {
+        "id": "CryptOfHades",
+        "kind": "labyrinth",
+        "site": "underground",
+        "cells": [
+            9,
+            5
+        ],
+        "seed": 7,
+        "shaft": true,
+        "tile_map": {
+            "L": "BlackMarble",
+            "H": "MeanderBrick",
+            "B": "OlympianMarble",
+            "G": "BronzePlate"
+        },
+        "wall": "GrayBrick",
+        "column_wall": "GrayBrick",
+        "chest_loot": {
+            "great": [
+                {
+                    "item": "vanilla:GoldCoin",
+                    "min": 8,
+                    "max": 20
+                },
+                {
+                    "item": "mod:HornOfTheLabyrinth",
+                    "min": 1,
+                    "max": 1
+                },
+                {
+                    "item": "mod:Labrys",
+                    "chance": 0.4
+                },
+                {
+                    "item": "mod:WingedSandals",
+                    "chance": 0.5
+                }
+            ],
+            "dead_end": [
+                {
+                    "item": "vanilla:GoldCoin",
+                    "min": 1,
+                    "max": 4
+                },
+                {
+                    "item": "mod:BronzeBar",
+                    "min": 3,
+                    "max": 8
+                },
+                {
+                    "item": "mod:AmbrosiaFlower",
+                    "min": 1,
+                    "max": 3,
+                    "chance": 0.5
+                },
+                {
+                    "item": "vanilla:HealingPotion",
+                    "min": 1,
+                    "max": 2
+                }
+            ]
+        }
     }
 ]
